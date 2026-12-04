@@ -130,7 +130,6 @@ describe('openLocalDatabase', () => {
       },
       createAPI: () => ({}),
     }
-    // rmSync alone cannot prove release on POSIX, so also assert the adapter closes.
     const close = vi.spyOn(NodeSQLiteAdapter.prototype, 'close')
     try {
       await expect(

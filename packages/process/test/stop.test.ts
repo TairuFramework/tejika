@@ -47,8 +47,6 @@ describe('stopDaemon', () => {
     })
   })
 
-  // Under the mutex the removal needs no inode guard: nobody can write this file while
-  // we hold the lock, so the record we classified is the record we remove.
   test('a stale state file is removed', async () => {
     const deadPID = 2 ** 22
     writeDaemonState(pidPath, { pid: deadPID, socketPath, startedAt: Date.now(), ready: true })
@@ -60,9 +58,6 @@ describe('stopDaemon', () => {
     expect(existsSync(pidPath)).toBe(false)
   })
 
-  // A stop that cannot take the mutex has not failed and has not timed out waiting for a
-  // daemon to die — someone else is booting or stopping this daemon and will not let go.
-  // `stopDaemon` never throws, so `TimeoutInterruption` becomes a result.
   test('a held mutex resolves as busy, not as an error', async () => {
     const held = await acquireFileLock(lockPath, { timeout: 0 })
     try {
@@ -76,17 +71,12 @@ describe('stopDaemon', () => {
         stopped: false,
         reason: 'busy',
       })
-      // Busy means we did nothing at all: the record must be untouched.
       expect(existsSync(pidPath)).toBe(true)
     } finally {
       held.release()
     }
   })
 
-  // `process.kill(0, sig)` signals the ENTIRE process group and `kill(-1, sig)` every
-  // process the user may signal. `isDaemonState` refuses a non-positive pid, so such a
-  // record reads as no record at all. Run detached, in its own process group, so a
-  // regression kills only the child.
   test('a state file naming pid 0 is refused, not signalled to the whole process group', {
     timeout: 30_000,
   }, async () => {
@@ -98,8 +88,6 @@ describe('stopDaemon', () => {
     expect(JSON.parse(result.stdout)).toEqual({ stopped: false, reason: 'not-running' })
   })
 
-  // `stopDaemon` NEVER throws. No real errno other than ESRCH/EPERM can be provoked
-  // against a valid pid, hence the injected `kill`.
   test('an unexpected errno from kill becomes a result, never a rejection', () => {
     const result = signalTolerantly(1234, 'SIGTERM', throwing('EINVAL'))
     expect(result).toEqual({
@@ -110,14 +98,6 @@ describe('stopDaemon', () => {
     })
   })
 
-  // The signal was only ever consulted inside the exit poll — i.e. after the kill had
-  // already gone out — so an already-aborted caller got `reason: 'aborted'` AND a dead
-  // daemon. `runDaemon` refuses an aborted signal up-front; so must this.
-  //
-  // A real daemon — it BINDS the socket its record names, so it classifies as `running`
-  // and WOULD be signalled if the up-front guard were missing. A `booting` record (a
-  // socket-less child under `ready: false`) would never be signalled regardless of the
-  // guard, which would make this assertion hold vacuously; see the sibling `booting` test.
   test('an already-aborted signal prevents the SIGTERM entirely', async () => {
     const child = spawn(
       process.execPath,
@@ -139,7 +119,6 @@ describe('stopDaemon', () => {
       const result = await stopDaemon({ app: APP, pidPath, signal: AbortSignal.abort() })
 
       expect(result).toEqual({ stopped: false, reason: 'aborted' })
-      // The daemon must be untouched: an aborted caller asked for nothing to happen.
       await delay(200)
       expect(() => process.kill(child.pid as number, 0)).not.toThrow()
     } finally {
@@ -147,11 +126,6 @@ describe('stopDaemon', () => {
     }
   })
 
-  // The happy path, with a child that is actually a daemon: it BINDS the socket its record
-  // names, so the record is `ready: true` and `classifyState`'s socket probe corroborates
-  // it as `running` — the one classification `stopDaemon` may signal. (An earlier version of
-  // this test used a socket-less `setInterval` child under a `ready: false` record precisely
-  // to dodge that probe, which is what let the `booting` fall-through below go unnoticed.)
   test('a live daemon is signalled, exits, and has its state file removed', async () => {
     const child = spawn(
       process.execPath,
@@ -181,15 +155,7 @@ describe('stopDaemon', () => {
     }
   })
 
-  // The regression. `stopLocked` HOLDS the mutex, and a `ready: false` record is only ever
-  // written from inside that mutex — so one seen from in there was written by a process that
-  // does not hold it, and is abandoned by construction. Its live pid is therefore NOT a
-  // daemon: it is a recycled pid naming a stranger (the state file outlives a reboot, so a
-  // daemon killed between its claim and its `ready: true` write leaves exactly this record
-  // for the next `stop` to find). `stopDaemon` used to SIGTERM it, wait out `killTimeoutMs`,
-  // and SIGKILL it. It must reap the record and signal nothing.
   test('a booting record is reaped, and its recycled pid is never signalled', async () => {
-    // A live process that is not a daemon: exactly what a recycled pid looks like.
     const stranger = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], {
       stdio: 'ignore',
     })
@@ -204,7 +170,6 @@ describe('stopDaemon', () => {
         reason: 'not-running',
       })
       expect(existsSync(pidPath)).toBe(false)
-      // The point of the test: no SIGTERM went out, so the stranger is untouched.
       await delay(200)
       expect(() => process.kill(pid, 0)).not.toThrow()
     } finally {
@@ -213,10 +178,6 @@ describe('stopDaemon', () => {
   })
 
   test('a caller abort resolves with reason: aborted rather than throwing or reporting a timeout', async () => {
-    // A real daemon — it binds the socket its record names, so it classifies as `running`
-    // and is signalled — that IGNORES SIGTERM, so the exit poll is still running when the
-    // caller aborts. It announces itself on stdout only once it is listening and the handler
-    // is installed: the `spawn` event fires before the child has run a line of script.
     const child = spawn(
       process.execPath,
       [
@@ -251,7 +212,6 @@ describe('stopDaemon', () => {
     }
   })
 
-  // A real daemon bound to `socketPath`, recorded `ready: true` so it classifies as `running`.
   async function spawnDaemon(opts: { ignoreSIGTERM?: boolean } = {}): Promise<ChildProcess> {
     const onTerm = opts.ignoreSIGTERM === true ? 'process.on("SIGTERM", () => {}); ' : ''
     const child = spawn(
@@ -272,8 +232,6 @@ describe('stopDaemon', () => {
     return child
   }
 
-  // The identity check runs inside the mutex: a caller that read the record lock-free and
-  // selected a daemon by socket must not signal a replacement serving another socket.
   test('a running daemon on another socket than expectedSocketPath is not signalled', async () => {
     const child = await spawnDaemon()
     try {
@@ -300,8 +258,6 @@ describe('stopDaemon', () => {
     }
   })
 
-  // A dead record is reaped whatever socket it names: reporting a mismatch would suggest
-  // another daemon is alive.
   test('a stale record is reaped even when its socket differs from expectedSocketPath', async () => {
     const deadPID = 2 ** 22
     writeDaemonState(pidPath, { pid: deadPID, socketPath, startedAt: Date.now(), ready: true })
@@ -325,7 +281,6 @@ describe('stopDaemon', () => {
     }
   })
 
-  // Without waiting, the outcome of the SIGTERM is unknown: `forced` is omitted.
   test('waitForExit: false omits forced', async () => {
     const child = await spawnDaemon()
     try {

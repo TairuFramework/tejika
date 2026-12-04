@@ -6,7 +6,6 @@ export type RunCLIOptions = {
   cwd?: string
   input?: string
   signal?: AbortSignal
-  /** Kill the child with `SIGKILL` and fail with a `CLITimeoutError` after this many ms. */
   timeoutMs?: number
 }
 
@@ -16,17 +15,11 @@ export type CLIResult = { stdout: string; stderr: string; code: number | null }
 
 export type SpawnedCLI = {
   child: ChildProcess
-  /** Output collected so far; read it while the process runs. */
   stdout: () => string
   stderr: () => string
-  /**
-   * Settles when the child closes. Resolves like `runCLI`; rejects with a `CLITimeoutError`
-   * when `timeoutMs` fires first.
-   */
   done: Promise<CLIResult>
 }
 
-/** Thrown by `done` / `runCLI` on timeout, carrying the output collected so far. */
 export class CLITimeoutError extends Error {
   #stdout: string
   #stderr: string
@@ -50,11 +43,6 @@ export class CLITimeoutError extends Error {
   }
 }
 
-/**
- * Spawn a CLI and expose its output while it runs, e.g. to wait for a line before sending
- * input or a signal. A spawn failure (e.g. ENOENT) resolves `done` with the error message
- * appended to `stderr` and `code: null`, instead of hanging until the test timeout.
- */
 export function spawnCLI(args: Array<string>, options: SpawnCLIOptions = {}): SpawnedCLI {
   const command = options.command ?? 'node'
   const child = spawn(command, args, {
@@ -88,7 +76,6 @@ export function spawnCLI(args: Array<string>, options: SpawnCLIOptions = {}): Sp
       resolve({ stdout, stderr, code })
     })
   })
-  // `done` may never be awaited when a test only reads `stdout()`; avoid an unhandled rejection.
   done.catch(() => {})
   if (options.input != null) {
     child.stdin?.on('error', () => {})
@@ -97,11 +84,6 @@ export function spawnCLI(args: Array<string>, options: SpawnCLIOptions = {}): Sp
   return { child, stdout: () => stdout, stderr: () => stderr, done }
 }
 
-/**
- * Run a non-interactive CLI command to completion and collect its output.
- * Resolves on spawn failure (see `spawnCLI`); rejects with a `CLITimeoutError` only when
- * `timeoutMs` is set and fires.
- */
 export function runCLI(args: Array<string>, options: RunCLIOptions = {}): Promise<CLIResult> {
   return spawnCLI(args, options).done
 }

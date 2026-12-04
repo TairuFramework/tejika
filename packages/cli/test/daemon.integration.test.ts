@@ -18,7 +18,6 @@ let output: Array<string>
 let errors: Array<string>
 const saved = { ...process.env }
 
-// Short base: a unix socket path must stay under the `sun_path` limit.
 beforeEach(() => {
   if (process.platform === 'win32') return
   dir = mkdtempSync('/tmp/tcli-')
@@ -62,8 +61,6 @@ async function run(...args: Array<string>): Promise<void> {
 
 const paths = () => ['--socket-path', socketPath, '--pid-path', pidPath]
 
-// The daemon IPC layer is POSIX-only for now (see the Windows daemon IPC backlog plan), and
-// `/tmp` plus `.sock` files do not exist on Windows.
 describe.skipIf(process.platform === 'win32')('createDaemonCommand', () => {
   test('start, status, stop and restart honor a custom --pid-path', {
     timeout: 60_000,
@@ -72,7 +69,6 @@ describe.skipIf(process.platform === 'win32')('createDaemonCommand', () => {
     const started = JSON.parse(output.join(''))
     expect(started.socketPath).toBe(socketPath)
     expect(typeof started.pid).toBe('number')
-    // The record lives at the custom path, not at the env default.
     expect(existsSync(pidPath)).toBe(true)
     expect(existsSync(getPIDPath(APP))).toBe(false)
     output.length = 0
@@ -85,7 +81,6 @@ describe.skipIf(process.platform === 'win32')('createDaemonCommand', () => {
     })
     output.length = 0
 
-    // Starting again is idempotent: same daemon.
     await run('start', ...paths(), '--json')
     expect(JSON.parse(output.join('')).pid).toBe(started.pid)
     output.length = 0
@@ -114,7 +109,6 @@ describe.skipIf(process.platform === 'win32')('createDaemonCommand', () => {
     await run('stop', '--socket-path', join(dir, 'other.sock'), '--pid-path', pidPath)
     expect(errors.join('')).toContain('not the selected socket')
     expect(process.exitCode).toBe(1)
-    // The daemon may still be `booting` right after the socket is ready on a slow runner.
     await vi.waitFor(
       async () => {
         expect((await getDaemonStatus({ app: APP, pidPath })).state).toBe('running')

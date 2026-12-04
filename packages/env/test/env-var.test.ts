@@ -12,7 +12,6 @@ describe('appEnvVar', () => {
   })
 
   test('prefixes an underscore when the slug starts with a digit', () => {
-    // `1APP_DATA_DIR` is not a settable POSIX shell variable; `_1APP_DATA_DIR` is.
     expect(appEnvVar('1app', 'DATA_DIR')).toBe('_1APP_DATA_DIR')
   })
 })

@@ -10,8 +10,6 @@ import { stopDaemon } from '../src/stop.js'
 
 const APP = 'tejika-test'
 const entry = fileURLToPath(new URL('./fixtures/daemon-entry.ts', import.meta.url))
-// @tejika/env's override for `getLogDir(APP)`: lets this test exercise the DEFAULT
-// log path without writing to the real platform log dir.
 const LOG_DIR_VAR = appEnvVar(APP, 'LOG_DIR')
 
 let dir: string
@@ -33,8 +31,6 @@ afterEach(async () => {
   rmSync(dir, { recursive: true, force: true })
 })
 
-// The default is the whole point: a consumer that passes no `logPath` must not get
-// a log file in the data dir beside its database and socket.
 test('defaults the daemon log under the log dir', { timeout: 30_000 }, async () => {
   await spawnDaemon({
     app: APP,

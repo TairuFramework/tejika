@@ -6,11 +6,6 @@ export type BuildProgramOptions = {
   commands: Array<Command>
 }
 
-/**
- * Build a commander program: sets name/version, enables positional options, and
- * prints full help after a usage error. Each added subcommand inherits the
- * error-help behaviour explicitly (`addCommand` does not copy it).
- */
 export function buildProgram(opts: BuildProgramOptions): Command {
   const program = new Command()
     .name(opts.name)

@@ -14,11 +14,6 @@ export type OpenLocalDatabaseParams = {
   pragmas?: SQLitePragmas
 }
 
-/**
- * Open a local SQLite database for an app, register the given stores and run
- * their migrations eagerly so version and migration errors surface at open.
- * On failure the handle is closed before the original error is rethrown.
- */
 export async function openLocalDatabase(params: OpenLocalDatabaseParams): Promise<HozonDB> {
   const path = params.path ?? getDatabasePath(params.app, params.name)
   if (path !== ':memory:') {
@@ -44,9 +39,7 @@ export async function openLocalDatabase(params: OpenLocalDatabaseParams): Promis
   } catch (error) {
     try {
       await (db ?? adapter).close()
-    } catch {
-      // Swallow close failures: the original error is what the caller needs.
-    }
+    } catch {}
     throw error
   }
 }

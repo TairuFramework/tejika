@@ -2,20 +2,12 @@ import { type FSWatcher, watch } from 'node:fs'
 import { open, stat } from 'node:fs/promises'
 
 export type FollowLogOptions = {
-  /** Stops following. `followLog` resolves once the in-flight read finishes. */
   signal: AbortSignal
-  /** Byte offset to start reading from. Default: the current end of the file. */
   start?: number
-  /** Receives each appended chunk. Default: write to `process.stdout`. */
   onData?: (chunk: Buffer) => void
-  /** Fallback poll interval, covering platforms where `fs.watch` misses appends. Default 1000ms. */
   pollIntervalMs?: number
 }
 
-/**
- * Tail a log file until `signal` aborts. A file that shrinks (truncated or rotated) is re-read
- * from the start. Rejects if the file cannot be watched or read, e.g. it was removed.
- */
 export async function followLog(path: string, options: FollowLogOptions): Promise<void> {
   const { signal, onData = (chunk) => process.stdout.write(chunk), pollIntervalMs = 1000 } = options
   let offset = options.start ?? (await stat(path)).size

@@ -62,20 +62,12 @@ describe('probeSocket', () => {
     }
   })
 
-  // The dangerous default. A `dead` verdict AUTHORISES an unlink (controller.ts,
-  // daemon.ts, and status.ts via `stale`). EMFILE/ENFILE/ENOMEM/EAGAIN are OUR
-  // failures and say nothing about the peer — a CLI under fd pressure calling
-  // ensureDaemon would otherwise unlink a HEALTHY daemon's socket file. Anything
-  // unenumerated must fail safe.
   test('never reports dead for a local failure that says nothing about the peer', async () => {
     for (const code of ['EMFILE', 'ENFILE', 'ENOMEM', 'EAGAIN', 'EINTR', '']) {
       await expect(probeSocket(socketPath, failing(code))).resolves.toBe('unknown')
     }
   })
 
-  // `ensureDaemon` probes a socket it may then unlink, and spends its own budget
-  // doing it — so the bound has to reach the connect. Passing no options at all
-  // leaves the probe on `connectSocket`'s 10s default, outside the caller's budget.
   test('forwards its bound to the connect', async () => {
     let seen: ConnectSocketOptions | undefined
     const capturing: ConnectSocket = async (path, options) => {
@@ -91,11 +83,6 @@ describe('probeSocket', () => {
     expect(seen).toEqual({ timeoutMs: 250, signal })
   })
 
-  // An abandoned probe must never read as `dead`: `dead` is the verdict that
-  // authorises unlinking the socket file, and a probe cancelled by the caller's
-  // deadline has learned NOTHING about the daemon on the other end. It aborts with an
-  // uncoded reason, so it lands in the safe `unknown` bucket — a budget that runs out
-  // mid-probe cannot delete a live daemon's socket.
   test('an abandoned probe is unknown, never dead', async () => {
     await listen()
     await expect(probeSocket(socketPath, undefined, { signal: AbortSignal.abort() })).resolves.toBe(
@@ -114,7 +101,6 @@ describe('isSocketLive', () => {
     await expect(isSocketLive(socketPath)).resolves.toBe(true)
   })
 
-  // The invariant every unlink in this package rests on: only `dead` is dead.
   test('is true for forbidden and unknown, so neither can authorise an unlink', async () => {
     for (const code of ['EACCES', 'EPERM', 'EMFILE', 'ENOMEM']) {
       await expect(isSocketLive(socketPath, failing(code))).resolves.toBe(true)
@@ -130,10 +116,6 @@ describe('waitForSocket', () => {
     ).resolves.toBeUndefined()
   })
 
-  // The final sleep is `delay(min(interval, remaining()))`, which lands exactly on
-  // the deadline — so the abort and the timer fire in the same tick and the abort
-  // usually wins the race. Without the catch in `waitForSocket`, this test sees an
-  // AbortError instead of the timeout, ~85% of runs. Run it a few times.
   test('rejects with the timeout error, not an AbortError, when the budget expires', async () => {
     await expect(
       waitForSocket(socketPath, { deadline: createDeadline(60), interval: 10 }),
@@ -143,7 +125,6 @@ describe('waitForSocket', () => {
   test('propagates the caller AbortError, rather than reporting a timeout', async () => {
     const controller = new AbortController()
     setTimeout(() => controller.abort(), 20)
-    // A generous budget, so `remaining() > 0` when the caller's signal fires.
     const promise = waitForSocket(socketPath, {
       deadline: createDeadline(5000, controller.signal),
       interval: 10,
@@ -153,11 +134,6 @@ describe('waitForSocket', () => {
     await expect(promise).rejects.toMatchObject({ name: 'AbortError' })
   })
 
-  // Deterministic sibling of the case above: the caller aborts DURING the probe
-  // (an already-aborted signal), not during the sleep. On the first iteration the
-  // top-of-loop guard sees the deadline aborted with budget still left. It must
-  // NOT report a timeout — a guard keyed on `expired()` would; `timedOut()` does
-  // not. No timing race, so this fails hard if the guard uses the wrong predicate.
   test('a caller abort during the probe propagates AbortError, never a timeout', async () => {
     const promise = waitForSocket(socketPath, {
       deadline: createDeadline(5000, AbortSignal.abort()),
@@ -180,8 +156,6 @@ describe('safeRemove', () => {
     expect(() => safeRemove(join(dir, 'never-existed.sock'))).not.toThrow()
   })
 
-  // On Windows a named pipe has no filesystem entry; safeRemove must not attempt an unlink
-  // (which would throw) and must be a silent no-op regardless of the current platform.
   test('is a no-op for a named-pipe path', () => {
     expect(() => safeRemove('\\\\.\\pipe\\myapp')).not.toThrow()
   })

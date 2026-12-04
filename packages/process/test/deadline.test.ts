@@ -3,10 +3,6 @@ import { describe, expect, test } from 'vitest'
 
 import { createDeadline } from '../src/deadline.js'
 
-// There is no `expired()` on a Deadline, on purpose: it folded "the caller
-// aborted" and "the clock ran out" back into one boolean, and telling those apart
-// is what this type is for. `signal` cancels the wait; `timedOut()` decides which
-// of the two it was. The assertions below are written in exactly those terms.
 describe('createDeadline', () => {
   test('is unbounded with no timeout and no signal', () => {
     const deadline = createDeadline()
@@ -30,7 +26,6 @@ describe('createDeadline', () => {
     expect(deadline.signal.aborted).toBe(false)
     controller.abort()
     expect(deadline.signal.aborted).toBe(true)
-    // Aborted, with the budget still nearly whole — and therefore NOT a timeout.
     expect(deadline.remaining()).toBeGreaterThan(0)
     expect(deadline.timedOut()).toBe(false)
   })
@@ -47,7 +42,6 @@ describe('createDeadline', () => {
     expect(deadline.signal.aborted).toBe(false)
     controller.abort()
     expect(deadline.signal.aborted).toBe(true)
-    // An unbounded budget can never time out, however hard it is aborted.
     expect(deadline.timedOut()).toBe(false)
   })
 
@@ -56,7 +50,6 @@ describe('createDeadline', () => {
     const deadline = createDeadline(10_000, controller.signal)
     expect(deadline.timedOut()).toBe(false)
     controller.abort()
-    // The wait is over — but the *caller* ended it, not the clock.
     expect(deadline.signal.aborted).toBe(true)
     expect(deadline.timedOut()).toBe(false)
   })

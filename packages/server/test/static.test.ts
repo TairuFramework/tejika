@@ -20,7 +20,6 @@ describe('injectToken', () => {
 
   test('does not expand a $&-style token via string replace', () => {
     const out = injectToken('<head></head>', 'a$&b')
-    // A raw String.replace would turn $& into the matched "</head>"; the replacer must not.
     expect(out).toContain('window.__APP_TOKEN__="a$&b"')
     expect(out).not.toContain('a</head>b')
   })
@@ -51,7 +50,7 @@ describe('serveStaticSPA', () => {
 
   test('serves assets from an absolute root even after chdir', async () => {
     serveStaticSPA(app, { dir, token: 'tok' })
-    process.chdir(tmpdir()) // a daemon-style chdir must not re-point the static root
+    process.chdir(tmpdir())
     const res = await app.request('/asset.txt')
     expect(res.status).toBe(200)
     expect(await res.text()).toBe('hello-asset')

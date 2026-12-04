@@ -13,9 +13,6 @@ import { SystemNotice } from '../src/SystemNotice.js'
 
 const noop = (): void => {}
 
-// Failure-safe restore: if an assertion between vi.useFakeTimers() and
-// vi.useRealTimers() throws, this prevents fake timers from leaking into
-// later tests. Safe to call when real timers are already active.
 afterEach(() => {
   vi.useRealTimers()
 })

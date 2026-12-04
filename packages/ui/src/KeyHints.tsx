@@ -6,7 +6,6 @@ export type KeyHintsProps = {
   hints: Array<KeyHint>
 }
 
-/** A dimmed, wrapping row of `[keys] label` hints; wraps between hints, not mid-hint. */
 export function KeyHints({ hints }: KeyHintsProps) {
   return (
     <Box flexWrap="wrap" columnGap={2}>

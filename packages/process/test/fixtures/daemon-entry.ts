@@ -3,8 +3,6 @@ import { serve } from '@enkaku/server'
 
 import { runDaemon } from '../../src/index.js'
 
-// Run with `node --import tsx` so the spawned process executes this TypeScript
-// directly. `--pid-path` keeps the daemon off the real state dir.
 const { values } = parseArgs({
   options: { 'socket-path': { type: 'string' }, 'pid-path': { type: 'string' } },
   strict: false,

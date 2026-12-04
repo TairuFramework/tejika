@@ -1,12 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { ensureDaemon } from '@tejika/process'
 
-// Drives the public ensureDaemon() entry point from a genuine OS process, using
-// ONLY the default socket/pid path resolution (no `socketPath`/`pidPath`
-// passed) — the configuration the README documents and the one where the
-// "loser gets a spurious DaemonBootError" Critical actually lived. The caller
-// spawns two of these against the same profile env to race two real processes
-// through ensureDaemon()'s cold-start path.
 const APP = 'tejika-e2e'
 const entry = fileURLToPath(new URL('./daemon-entry.js', import.meta.url))
 

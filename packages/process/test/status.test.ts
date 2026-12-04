@@ -74,11 +74,6 @@ describe('classifyState', () => {
     })
   })
 
-  // `booting` is now an OBSERVER state only, and it has no clock. The old ten-second boot
-  // grace decided how long an unready record stayed `booting` before it became `stale`;
-  // the boot mutex decides that now, and it decides it by proof: a `ready: false` record
-  // read while HOLDING the mutex was written by a process that does not hold it, so it is
-  // abandoned. An observer (this function) neither holds the mutex nor needs to guess.
   test('an unready record with a live pid is booting, however old it is', async () => {
     const ancient = state({ ready: false, startedAt: NOW - 3_600_000 })
     await expect(classifyState(ancient, deps())).resolves.toEqual({
@@ -123,7 +118,6 @@ describe('getDaemonStatus', () => {
   })
 
   test('a record naming a dead process is stale', async () => {
-    // A pid far above any live process, so kill(pid, 0) yields ESRCH.
     writeDaemonState(pidPath, state({ pid: 2 ** 22, startedAt: Date.now() }))
     await expect(getDaemonStatus({ app: 'tejika-test', pidPath })).resolves.toEqual({
       state: 'stale',
@@ -131,7 +125,6 @@ describe('getDaemonStatus', () => {
     })
   })
 
-  // Reading must never mutate: a stale record is the boot path's to reap, under the mutex.
   test('is pure — a stale record survives being classified', async () => {
     writeDaemonState(pidPath, state({ pid: 2 ** 22, startedAt: Date.now() }))
     await getDaemonStatus({ app: 'tejika-test', pidPath })
@@ -141,10 +134,6 @@ describe('getDaemonStatus', () => {
     })
   })
 
-  // Load-bearing for `stopDaemon`/`runDaemon`: `getDaemonStatus` must never block behind a
-  // boot. An implementation that wrapped it in `withFileLock` would pass every other test
-  // here while deadlocking against a held mutex, so pin it directly: hold the lock, then
-  // assert the call still resolves promptly.
   test('never blocks behind a held boot/stop mutex', async () => {
     const held = await acquireFileLock(`${pidPath}.lock`, { timeout: 0 })
     try {

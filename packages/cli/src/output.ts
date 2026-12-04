@@ -9,25 +9,18 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
-/** Add `--json` for machine-readable output. */
 export function addJSONOption(cmd: Command): Command {
   return cmd.option('--json', 'print the result as JSON')
 }
 
-/** Print `value` as indented JSON. */
 export function printJSON(value: unknown): void {
   process.stdout.write(`${JSON.stringify(value, null, 2)}\n`)
 }
 
-/** Print `value` as one JSON line, for streaming output. */
 export function printNDJSON(value: unknown): void {
   process.stdout.write(`${JSON.stringify(value)}\n`)
 }
 
-/**
- * Parse a JSON flag value. A value starting with `@` is a path whose content is parsed.
- * Every error names the flag.
- */
 export async function parseJSONArg(flag: string, value: string): Promise<unknown> {
   let text = value
   let source = 'value'
@@ -51,7 +44,6 @@ export async function parseJSONArg(flag: string, value: string): Promise<unknown
   }
 }
 
-/** Write `✘ <message>` to stderr and set exit code 1. */
 export function fail(error: unknown): void {
   process.stderr.write(`✘ ${errorMessage(error)}\n`)
   process.exitCode = 1
@@ -59,7 +51,6 @@ export function fail(error: unknown): void {
 
 export type TableColumn = { key: string; label: string }
 
-/** Render a static table with a bold header through Ink's `renderStatic`. */
 export function renderTable(
   columns: Array<TableColumn>,
   rows: Array<Record<string, string>>,

@@ -23,7 +23,6 @@ const ICON: Record<SystemNoticeVariant, string> = {
   success: '✓',
 }
 
-/** A coloured, icon-prefixed notice line for info/warning/error/success. */
 export function SystemNotice({ variant = 'info', text }: SystemNoticeProps) {
   return (
     <IconLine icon={ICON[variant]} color={COLOR[variant]}>

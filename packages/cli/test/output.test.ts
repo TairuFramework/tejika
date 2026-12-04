@@ -81,7 +81,6 @@ describe('fail', () => {
 describe('renderTable', () => {
   test('renders a header and aligned rows', async () => {
     vi.restoreAllMocks()
-    // Ink patches the console, which vitest's own console does not allow: run it in a process.
     const { stdout: out } = await run('node', [fixture])
     const text = stripAnsi(out)
     expect(text).toContain('ID      STATE')

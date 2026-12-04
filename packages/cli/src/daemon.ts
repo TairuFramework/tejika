@@ -15,7 +15,6 @@ const DEFAULT_LOG_LINES = 50
 export type DaemonIdentity = {
   state: 'not-running' | 'stale' | 'booting' | 'running'
   pid?: number
-  /** Set when a daemon is alive but serves another socket than the selected one. */
   otherSocketPath?: string
 }
 
@@ -26,23 +25,13 @@ export type DaemonCommandContext = {
 }
 
 export type CreateDaemonCommandOptions = {
-  /** App name, used to resolve paths and env overrides through `@tejika/env`. */
   app: string
-  /** Daemon entry script, run by `spawnDaemon`. */
   entry: string
-  /** Extra arguments for the entry script. */
   args?: Array<string>
   description?: string
-  /** Budget for the daemon to accept connections after spawn. Default 30000ms. */
   startTimeoutMs?: number
-  /** Time a stopping daemon gets to drain before it is SIGKILLed. Default 75000ms. */
   stopKillTimeoutMs?: number
-  /**
-   * Runs after the daemon accepts connections, for app-level readiness. Throw to fail the start;
-   * returned fields are merged into the start output.
-   */
   waitReady?: (context: DaemonCommandContext) => Promise<Record<string, unknown> | undefined>
-  /** Extra fields for `status` while the daemon is running. A throw is reported as `error`. */
   describeStatus?: (context: DaemonCommandContext) => Promise<Record<string, unknown> | undefined>
 }
 
@@ -52,11 +41,6 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
-/**
- * Identify the daemon by its pid file, which records the socket path it serves. A daemon serving
- * a different socket than the selected one (compared after `path.resolve`, as `stopDaemon` does)
- * is reported as `not-running` for the selected socket, with the other path named.
- */
 export async function resolveDaemonIdentity(
   app: string,
   socketPath: string,
@@ -99,11 +83,6 @@ function lastLines(text: string, count: number): string {
   return lines.slice(-count).join('\n')
 }
 
-/**
- * A `daemon start|stop|status|restart|logs` command group over `@tejika/process`, generic over the
- * app name. Every subcommand takes `--socket-path` and `--pid-path`, both resolved from
- * `@tejika/env` unless given, so a custom path reaches start, stop, status and restart alike.
- */
 export function createDaemonCommand(options: CreateDaemonCommandOptions): Command {
   const {
     app,
@@ -169,7 +148,6 @@ export function createDaemonCommand(options: CreateDaemonCommandOptions): Comman
         pidPath,
         waitForExit: true,
         killTimeoutMs: stopKillTimeoutMs,
-        // Checked under the boot mutex: a daemon replaced since the identity read is not signalled.
         expectedSocketPath: socketPath,
         signal,
       })
@@ -264,7 +242,6 @@ export function createDaemonCommand(options: CreateDaemonCommandOptions): Comman
     if (tail !== '') process.stdout.write(`${tail}\n`)
     if (!logOptions.follow) return
     try {
-      // Loaded on demand: `@tejika/log` needs its `@logtape/logtape` peer, which only `--follow` uses.
       const { followLog } = await import('@tejika/log')
       await withCommandSignal((signal) =>
         followLog(logPath, { signal, start: Buffer.byteLength(content) }),
@@ -300,8 +277,6 @@ export function createDaemonCommand(options: CreateDaemonCommandOptions): Comman
   withPaths(daemon.command('restart').description('Stop then start the daemon')).action(
     async (opts: CommandOptions) => {
       const stopped = await runStop(opts.socketPath, opts.pidPath)
-      // An absent daemon is fine to start; any other non-stopped outcome (socket mismatch, stop
-      // failure) must not start anything.
       if (stopped.state === 'failed') {
         reportStop(stopped, opts.json)
         return

@@ -6,7 +6,6 @@ export type ExitOnAbortProps = {
   children?: ReactNode
 }
 
-/** Exits the surrounding Ink app (unmounting its content) when `signal` aborts. */
 export function ExitOnAbort({ signal, children }: ExitOnAbortProps) {
   const { exit } = useApp()
   useEffect(() => {

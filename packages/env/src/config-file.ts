@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-/** Expand a leading `~` or `~/…` (also `~\…`) to the home directory. Other paths are returned as-is. */
 export function expandHome(path: string): string {
   if (path === '~') {
     return homedir()
@@ -14,15 +13,9 @@ export function expandHome(path: string): string {
 }
 
 export type ReadJSONFileOptions<T> = {
-  /** Value returned when the file does not exist (`ENOENT`). Without it, a missing file throws. */
   default?: T
 }
 
-/**
- * Read and parse a JSON file. Returns `options.default` on `ENOENT` when provided; any other
- * read or parse failure throws an error naming the path (the original error is the `cause`).
- * Schema validation stays with the caller.
- */
 export async function readJSONFile<T = unknown>(
   path: string,
   options: ReadJSONFileOptions<T> = {},

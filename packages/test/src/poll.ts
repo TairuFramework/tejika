@@ -5,11 +5,6 @@ export type PollOptions = {
   intervalMs?: number
 }
 
-/**
- * Poll `fn` until it returns a truthy value; resolve `undefined` on timeout.
- * Always calls `fn` at least once. The wait primitive under `PTYDriver.waitFor*`
- * and the daemon wait helpers, exported for consumers' own conditions.
- */
 export async function poll<T>(
   fn: () => T | Promise<T>,
   options: PollOptions = {},

@@ -10,6 +10,7 @@
     "build:js": "turbo run build:js",
     "build:types": "turbo run build:types",
     "build:types:ci": "pnpm run -r build:types:ci",
+    "check:comments": "kigu-check-comments check",
     "format": "biome format --write .",
     "lint": "biome check --write ./packages",
     "lint:ci": "biome ci .",

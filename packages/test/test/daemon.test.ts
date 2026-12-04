@@ -40,10 +40,6 @@ describe('waitForDaemonRunning', () => {
   test('does not resolve while the record only reports booting', async () => {
     const dir = makeDir()
     const pidPath = join(dir, 'app.pid')
-    // Claimed but not yet bound: `ready: false` with a fresh `startedAt`. The pidfile is
-    // a presence record, not a lock — exclusion is a separate mutex — and a daemon writes
-    // it BEFORE binding its socket. So a record on disk is not proof of readiness, and
-    // `waitForDaemonRunning` deliberately does not accept `booting` as such.
     const record: DaemonState = {
       pid: process.pid,
       socketPath: join(dir, 'app.sock'),

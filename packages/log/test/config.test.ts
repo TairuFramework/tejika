@@ -49,7 +49,6 @@ test('rejects a file target named console alongside the console sink', () => {
   ).toThrow(/reserved log file name: console/i)
 })
 
-// Only the console SINK reserves the key, so with the console off the name is free.
 test('allows a file target named console when the console is off', () => {
   const config = createFileLogConfig({
     app: APP,
@@ -58,7 +57,6 @@ test('allows a file target named console when the console is off', () => {
   expect(Object.keys(config.sinks)).toEqual(['console'])
 })
 
-// Object.prototype keys must not read as an already-taken name.
 test('allows file target names that collide with Object.prototype', () => {
   const config = createFileLogConfig({
     app: APP,
@@ -70,8 +68,6 @@ test('allows file target names that collide with Object.prototype', () => {
   expect(Object.keys(config.sinks).sort()).toEqual(['__proto__', 'constructor'])
 })
 
-// logtape's setup() throws `Duplicate logger configuration for category` on these — but only
-// after every sink is built, so the descriptors are already open. Reject before constructing.
 test('rejects two targets sharing a category', () => {
   expect(() =>
     createFileLogConfig({
@@ -96,8 +92,6 @@ test('compares categories in their normalized array form', () => {
   ).toThrow(/duplicate log category: solo/i)
 })
 
-// A join('.') would equate the string 'a.b' with the array ['a', 'b'], rejecting a
-// legitimate pair as a duplicate. Comparing normalized arrays keeps them distinct.
 test('accepts a dotted string category alongside its distinct segments', () => {
   const config = createFileLogConfig({
     app: APP,
@@ -109,8 +103,6 @@ test('accepts a dotted string category alongside its distinct segments', () => {
   expect(Object.keys(config.sinks).sort()).toEqual(['one', 'two'])
 })
 
-// createFileSink mkdirs and opens a descriptor per target, so a throw partway through the
-// list would leak the sinks already built. Every name is checked before any is constructed.
 test('opens no sink when a target is rejected', () => {
   const first = join(dir, 'first')
   expect(() =>
@@ -126,8 +118,6 @@ test('opens no sink when a target is rejected', () => {
   expect(readdirSync(dir)).toEqual([])
 })
 
-// 'inherit' (logtape's default) UNIONS a category's sinks with its parent's, so
-// without 'override' a console root entry prints every file record to stdout too.
 test('overrides parent sinks on every file logger', () => {
   const config = createFileLogConfig({
     app: APP,
@@ -156,7 +146,6 @@ test('honors an explicit file target level', () => {
   expect(fileLogger?.lowestLevel).toBe('debug')
 })
 
-// File-only: logtape's own meta records must not land in the app's log files.
 test('silences the meta logger when there is no console sink', () => {
   const config = createFileLogConfig({
     app: APP,
@@ -170,10 +159,6 @@ test('silences the meta logger when there is no console sink', () => {
   expect(config.loggers.some((logger) => logger.category.length === 0)).toBe(false)
 })
 
-// Mirrors @sozai/log's getDefaultConfig, meta entry included: the root entry satisfies
-// logtape's "is the meta logger configured" check but leaves that logger's own level at
-// 'trace', so the meta entry is what actually pins it. It names no sink — it inherits the
-// root's console, where a second 'console' entry would print every meta record twice.
 test('adds a console root entry when the console is enabled', () => {
   const config = createFileLogConfig({
     app: APP,
@@ -191,11 +176,6 @@ test('adds a console root entry when the console is enabled', () => {
   expect(meta?.lowestLevel).toBe('error')
 })
 
-/**
- * The case the root entry alone does not cover: at a console level below 'info', a root-only
- * config lets logtape's own configure() notice ("configure the meta logger with a separate
- * sink") through to stdout. The meta entry holds it at 'error' whatever the caller picked.
- */
 test('pins the meta logger even at a console level below info', () => {
   const config = createFileLogConfig({
     app: APP,

@@ -25,7 +25,6 @@ describe('ExitOnAbort', () => {
     )
     controller.abort()
     await vi.waitFor(() => expect(instance.lastFrame()).toBeDefined())
-    // After exit, further rerenders no longer update the frame.
     instance.rerender(<Text>changed</Text>)
     await new Promise((r) => setTimeout(r, 50))
     expect(instance.lastFrame()).not.toContain('changed')

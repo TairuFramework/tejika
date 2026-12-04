@@ -64,14 +64,10 @@ describe('runDaemon', () => {
   test('refuses to boot beside a live daemon and leaves its socket alone', async () => {
     await boot()
     await expect(boot()).rejects.toBeInstanceOf(DaemonAlreadyRunningError)
-    // The incumbent must survive untouched — this is the split-brain guarantee.
     await expect(isSocketLive(socketPath)).resolves.toBe(true)
     expect(readDaemonState(pidPath)?.pid).toBe(process.pid)
   })
 
-  // Deterministic now. It used to depend on an O_EXCL claim landing first, with a
-  // three-attempt reap-and-retry loop behind it; now every loser simply waits for the
-  // winner to release, reads a `running` record, and concedes.
   test('concurrent boots: exactly one wins, the losers concede, no live socket is unlinked', async () => {
     const results = await Promise.allSettled([boot(), boot(), boot()])
     expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
@@ -84,7 +80,6 @@ describe('runDaemon', () => {
   })
 
   test('reclaims a stale state file left by a dead process', async () => {
-    // A pid far above any live process, so kill(pid, 0) yields ESRCH.
     writeFileSync(
       pidPath,
       JSON.stringify({ pid: 2 ** 22, socketPath, startedAt: Date.now(), ready: true }),
@@ -108,32 +103,18 @@ describe('runDaemon', () => {
   })
 
   test('refuses a live socket held with no lockfile, without unlinking it', async () => {
-    // A foreign listener owns the socket and there is no lockfile — so we win the
-    // O_EXCL claim, but the live socket is not ours to steal. We must release the
-    // lock and leave the socket alone.
     const foreign = createNetServer()
     await new Promise<void>((resolve) => foreign.listen(socketPath, resolve))
     try {
       await expect(boot()).rejects.toBeInstanceOf(DaemonAlreadyRunningError)
       await expect(isSocketLive(socketPath)).resolves.toBe(true)
-      // The lock must have been released on the failed boot, not leaked.
       expect(readDaemonState(pidPath)).toBeNull()
     } finally {
       await new Promise<void>((resolve) => foreign.close(() => resolve()))
     }
   })
 
-  // The failure paths that never reach `writeDaemonState` prove nothing about the record
-  // removal: there was no record to begin with, so their `toBeNull()` passes trivially. This
-  // one fails AFTER the record is on disk — the record is written before the bind, and the
-  // bind is what fails — so it is the only test that can catch a boot that leaves a
-  // `ready: false` corpse behind for the next booter to trip over.
   test('removes the record it wrote when the bind itself fails', async () => {
-    // A socket path no `sockaddr_un` can hold: `listen` fails with EINVAL, deterministically,
-    // with no dependence on timing or permissions. The bound is the kernel's, not Node's —
-    // Node 26 binds up to ~253 bytes on darwin, whose `sun_len` is a uint8 (255 max), and
-    // Linux caps `sun_path` at 108. Each component stays under NAME_MAX (255) so the
-    // failure is the bind, not ENAMETOOLONG from `mkdirSync`.
     const tooLongSocketPath = join(dir, 's'.repeat(200), `${'s'.repeat(100)}.sock`)
     expect(Buffer.byteLength(tooLongSocketPath)).toBeGreaterThan(255)
     await expect(boot({ socketPath: tooLongSocketPath })).rejects.toThrow()
@@ -149,7 +130,6 @@ describe('signal handling', () => {
     expect(process.listenerCount('SIGTERM')).toBe(beforeTerm + 1)
     expect(process.listenerCount('SIGINT')).toBe(beforeInt + 1)
     await handle.close()
-    // No listener may leak across daemons living in one process.
     expect(process.listenerCount('SIGTERM')).toBe(beforeTerm)
     expect(process.listenerCount('SIGINT')).toBe(beforeInt)
   })
@@ -184,8 +164,6 @@ describe('DaemonHandle.close', () => {
     const handle = await boot()
     const { connectSocket } = await import('@enkaku/socket')
     const client = await connectSocket(socketPath)
-    // server.close() drains connections, so close() must destroy this socket
-    // itself rather than waiting on it.
     await expect(handle.close()).resolves.toBeUndefined()
     client.destroy()
   })
@@ -210,12 +188,6 @@ describe('DaemonHandle.close', () => {
     expect(readDaemonState(pidPath)).toBeNull()
   })
 
-  // The pid guard cannot scope a cleanup on its own: a replacement booted in the SAME
-  // process carries the same pid, so a naive `record.pid === process.pid` check lets a
-  // daemon that is still inside `onShutdown` delete its successor's socket and record —
-  // leaving a live daemon invisible to every client and to `getDaemonStatus`, and
-  // unstoppable. The window is real: the boot mutex is deliberately not held across
-  // `onShutdown`, and `close()` is fired un-awaited by `onAbort`.
   test('does not clean up after a same-process daemon that replaced it mid-shutdown', async () => {
     let onShutdownEntered = (): void => {}
     const entered = new Promise<void>((resolve) => {
@@ -233,9 +205,6 @@ describe('DaemonHandle.close', () => {
       },
     })
     const closing = first.close()
-    // The server has stopped accepting, so `server.close()` has already unlinked the
-    // socket file; only the record is still on disk, and the mutex is free: exactly the
-    // state a re-boot classifies as `stale`.
     await entered
 
     const second = await boot()
@@ -243,19 +212,11 @@ describe('DaemonHandle.close', () => {
     releaseShutdown()
     await closing
 
-    // The replacement must still be serving, and still be findable.
     await expect(isSocketLive(socketPath)).resolves.toBe(true)
     expect(readDaemonState(pidPath)?.pid).toBe(process.pid)
     expect(readDaemonState(pidPath)?.ready).toBe(true)
   })
 
-  // The window the test above does not reach: there, `releaseShutdown()` fires only after
-  // `second` has *fully* booted, so the owner token is already published (even by the buggy
-  // post-bind `stateOwners.set`) before `first`'s `cleanUp` ever runs. Here, `first`'s
-  // `onShutdown` is released from INSIDE `second`'s claim write — the first `ready: false`
-  // write after the claim — so `first`'s `cleanUp` races `second`'s own claim-to-bind
-  // window. The pid guard alone cannot save `second`: both records carry `process.pid`. Only
-  // an owner token published WITH the claim (not after the bind) closes the gap.
   test('does not let a same-process predecessor delete a claimed-but-not-yet-bound successor', async () => {
     let onShutdownEntered = (): void => {}
     const entered = new Promise<void>((resolve) => {
@@ -279,8 +240,6 @@ describe('DaemonHandle.close', () => {
     let released = false
     const spy = vi.spyOn(stateModule, 'writeDaemonState').mockImplementation((path, state) => {
       originalWriteDaemonState(path, state)
-      // The claim write: the record is `second`'s from this instant, but — this is exactly
-      // the bug window — its owner token is not necessarily published yet.
       if (!released && !state.ready) {
         released = true
         releaseShutdown()
@@ -309,8 +268,6 @@ describe('DaemonHandle.close', () => {
     expect(readDaemonState(pidPath)).toBeNull()
   })
 
-  // The signal outlives the daemon — one process may boot and close several — so
-  // the abort listener must not outlive the daemon that registered it.
   test('removes its abort listener on close', async () => {
     const controller = new AbortController()
     const handle = await boot({ signal: controller.signal })
@@ -321,10 +278,6 @@ describe('DaemonHandle.close', () => {
 })
 
 describe('an already-aborted signal', () => {
-  // Adding an `abort` listener to an ALREADY-aborted signal never fires, so this
-  // used to boot a daemon that claimed the lock, bound the socket, and then simply
-  // never closed. Aborting means "do not run", and the caller's own reason must
-  // come back untouched rather than being reshaped into a timeout.
   test('refuses to boot, propagating the caller reason, and claims nothing', async () => {
     const caught = await boot({ signal: AbortSignal.abort() }).catch((err: unknown) => err)
     expect((caught as Error).name).toBe('AbortError')
@@ -347,7 +300,6 @@ describe('connection handling', () => {
     await delay(50)
     client.destroy()
     expect(errors).toHaveLength(1)
-    // The daemon must still be accepting.
     await expect(isSocketLive(socketPath)).resolves.toBe(true)
   })
 

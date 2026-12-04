@@ -59,9 +59,6 @@ const setPlatform = (value: string) =>
   Object.defineProperty(process, 'platform', { value, configurable: true })
 const restorePlatform = () => setPlatform(realPlatform)
 
-// Pin a POSIX platform so `.sock`-shaped assertions are deterministic on the
-// Windows CI runner, where the real platform would yield named-pipe paths.
-// The win32 branch has its own dedicated `describe` below.
 const pinPosix = () => {
   beforeEach(() => setPlatform('linux'))
   afterEach(restorePlatform)
@@ -95,7 +92,6 @@ describe('getLogDir', () => {
     process.env.MYAPP_LOG_DIR = '/tmp/custom-logs'
     expect(getLogDir('myapp')).toBe('/tmp/custom-logs')
   })
-  // `MYAPP_LOG_DIR= node …` defines the var as '' — must fall back, not return ''.
   test('falls back when the override is empty', () => {
     process.env.MYAPP_LOG_DIR = ''
     expect(getLogDir('myapp')).toMatch(/myapp/)
@@ -117,8 +113,6 @@ describe('getLockPath', () => {
     expect(getLockPath('myapp')).toBe(`${getPIDPath('myapp')}.lock`)
   })
 
-  // Derived, never separately configured: one override moves both, so a parent and
-  // its spawned child can never resolve different mutexes.
   test('follows the pid path override', () => {
     process.env.MYAPP_PID_PATH = '/tmp/custom.pid'
     expect(getLockPath('myapp')).toBe('/tmp/custom.pid.lock')
@@ -156,7 +150,6 @@ describe('getSocketPath input sanitization', () => {
 
 describe('empty override treated as unset', () => {
   pinPosix()
-  // `MYAPP_DATA_DIR= node …` defines the var as '' — must fall back, not return ''.
   test('getDataDir falls back when override is empty', () => {
     process.env.MYAPP_DATA_DIR = ''
     expect(getDataDir('myapp')).toMatch(/myapp/)
@@ -179,9 +172,6 @@ describe('getSocketPath override + name', () => {
   pinPosix()
   test('derives a named socket from the override directory', () => {
     process.env.MYAPP_SOCKET_PATH = '/run/app.sock'
-    // `getSocketPath` derives via `node:path` `join`/`dirname`, which use the host
-    // OS separator (`\` on the Windows runner) regardless of the mocked platform —
-    // so compute the expected value the same way rather than hard-coding `/`.
     expect(getSocketPath('myapp', 'monitor')).toBe(join(dirname('/run/app.sock'), 'monitor.sock'))
   })
   test('override with no name is used verbatim', () => {
@@ -208,7 +198,6 @@ describe('getSocketPath length guard', () => {
     process.env.MYAPP_SOCKET_PATH = '/run/app.sock'
     expect(getSocketPath('myapp')).toBe('/run/app.sock')
   })
-  // The BSDs share darwin's 104-byte `sun_path` (103 usable), not linux's 108.
   test('applies the 103-byte limit on freebsd', () => {
     setPlatform('freebsd')
     const path = `/tmp/${'x'.repeat(94)}.sock`
@@ -216,8 +205,6 @@ describe('getSocketPath length guard', () => {
     process.env.MYAPP_SOCKET_PATH = path
     expect(() => getSocketPath('myapp')).toThrow(/exceeds freebsd limit of 103/)
   })
-  // `sun_path` holds the terminating NUL, so a path filling the whole 104-byte array leaves
-  // no room for it and fails to bind — the guard must reject at 104, not only above it.
   test('rejects a path of exactly 104 bytes on darwin', () => {
     setPlatform('darwin')
     const path = `/tmp/${'x'.repeat(94)}.sock`
@@ -248,8 +235,6 @@ describe('isNamedPipe', () => {
 
 describe('getSocketPath on win32', () => {
   afterEach(restorePlatform)
-  // A fixed data dir keeps the anchor (and thus the pipe hash) deterministic on a
-  // non-Windows test host, where `envPaths` would otherwise resolve differently.
   beforeEach(() => {
     setPlatform('win32')
     process.env.MYAPP_DATA_DIR = 'C:\\data\\myapp'
@@ -271,16 +256,11 @@ describe('getSocketPath on win32', () => {
     )
   })
   test('rejects a pipe path over the Windows 256-character limit', () => {
-    // Full path = `\\.\pipe\` (9) + base + `-` + 12-char hash. 256 - 9 - 13 = 234 is the
-    // longest base that fits; 235 overflows only when the prefix is counted, so it guards
-    // against dropping the prefix from the check.
     expect(getSocketPath('myapp', 'x'.repeat(234))).toHaveLength(256)
     expect(() => getSocketPath('myapp', 'x'.repeat(235))).toThrow(
       /exceeds the Windows limit of 256/,
     )
   })
-  // Named pipes are machine-global: distinct profiles/users must not resolve to the
-  // same pipe just because they share an app or socket name.
   test('scopes the pipe name to the data dir so distinct profiles do not collide', () => {
     process.env.MYAPP_DATA_DIR = 'C:\\data\\profileA'
     const a = getSocketPath('myapp')
@@ -289,16 +269,12 @@ describe('getSocketPath on win32', () => {
     expect(a).not.toBe(b)
   })
   test('scopes a named pipe to the override directory', () => {
-    // Forward-slash overrides so `node:path` `dirname` splits them the same way on
-    // the non-Windows test host as it would on Windows.
     process.env.MYAPP_SOCKET_PATH = '/run/a/app.sock'
     const a = getSocketPath('myapp', 'monitor')
     process.env.MYAPP_SOCKET_PATH = '/run/b/app.sock'
     const b = getSocketPath('myapp', 'monitor')
     expect(a).not.toBe(b)
   })
-  // A relative override must resolve against the cwd before hashing, or the same
-  // relative path launched from two directories would collapse onto one pipe.
   test('resolves a relative override so distinct working directories do not collide', () => {
     process.env.MYAPP_SOCKET_PATH = 'rel/app.sock'
     const original = process.cwd()

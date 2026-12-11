@@ -1,5 +1,11 @@
 # @tejika/server
 
+## 0.6.2
+
+### Patch Changes
+
+- Move to Hono 5.
+
 ## 0.6.1
 
 ### Patch Changes

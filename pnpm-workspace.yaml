@@ -19,7 +19,7 @@ catalog:
   '@logtape/file': ^2.4.3
   '@logtape/logtape': ^2.4.3
   '@sozai/lock': ^0.1.2
-  '@types/node': ^26.6.11
+  '@types/node': ^26.6.12
   commander: ^15.1.0
   env-paths: ^4.0.0
   get-port: ^7.2.0

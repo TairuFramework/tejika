@@ -90,6 +90,10 @@
   dir: packages/server
   intents:
     - kokuin-0-9
+"@tejika/server@0.6.2":
+  dir: packages/server
+  intents:
+    - hono-5
 "@tejika/test@0.4.1":
   dir: packages/test
   intents:

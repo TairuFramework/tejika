@@ -1,5 +1,11 @@
 # @tejika/server
 
+## 0.6.1
+
+### Patch Changes
+
+- Move to the Enkaku releases using kokuin 0.9. Identities with classical X25519 agreement keys are no longer supported - use X-Wing.
+
 ## 0.6.0
 
 ### Minor Changes

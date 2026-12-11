@@ -20,7 +20,7 @@
     "test:types": "turbo run test:types"
   },
   "devDependencies": {
-    "@kigu/dev": "^0.3.6"
+    "@kigu/dev": "^0.3.7"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.29.0"
 }

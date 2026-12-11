@@ -9,17 +9,17 @@ catalog:
   '@enkaku/protocol': ^0.23.7
   '@enkaku/server': ^0.23.8
   '@enkaku/socket': ^0.23.3
-  '@hono/node-server': ^2.1.8
-  '@hozon/db': ^0.5.1
-  '@hozon/node-sqlite': ^0.3.0
-  '@hozon/store-log': ^0.4.1
-  '@hozon/store-telemetry': ^0.4.1
+  '@hono/node-server': ^2.1.11
+  '@hozon/db': ^0.5.6
+  '@hozon/node-sqlite': ^0.3.2
+  '@hozon/store-log': ^0.4.2
+  '@hozon/store-telemetry': ^0.4.2
   '@inkjs/ui': ^2.0.0
   '@types/react': ^19.3.0
-  '@logtape/file': ^2.4.2
-  '@logtape/logtape': ^2.4.2
+  '@logtape/file': ^2.4.3
+  '@logtape/logtape': ^2.4.3
   '@sozai/lock': ^0.1.2
-  '@types/node': ^26.6.6
+  '@types/node': ^26.6.11
   commander: ^15.1.0
   env-paths: ^4.0.0
   get-port: ^7.2.0

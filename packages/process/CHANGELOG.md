@@ -1,5 +1,11 @@
 # @tejika/process
 
+## 0.7.2
+
+### Patch Changes
+
+- Move to the Enkaku releases using kokuin 0.9. Identities with classical X25519 agreement keys are no longer supported - use X-Wing.
+
 ## 0.7.1
 
 ### Patch Changes

@@ -66,6 +66,10 @@
   dir: packages/process
   intents:
     - process-child-handle
+"@tejika/process@0.7.2":
+  dir: packages/process
+  intents:
+    - kokuin-0-9
 "@tejika/server@0.4.1":
   dir: packages/server
   intents:
@@ -82,6 +86,10 @@
   dir: packages/server
   intents:
     - stack-enkaku-0-23
+"@tejika/server@0.6.1":
+  dir: packages/server
+  intents:
+    - kokuin-0-9
 "@tejika/test@0.4.1":
   dir: packages/test
   intents:

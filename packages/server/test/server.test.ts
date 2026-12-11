@@ -17,6 +17,34 @@ afterEach(async () => {
 })
 
 describe('createLocalServer (loopback)', () => {
+  test('api gate covers nested API paths', async () => {
+    const server = await createLocalServer({ app: 'tejika-test' })
+    close = server.close
+    server.app.get('/api/a', (ctx) => ctx.text('shallow'))
+    server.app.get('/api/a/b', (ctx) => ctx.text('nested'))
+    const headers = { host: new URL(server.url).host }
+    for (const path of ['/api/a', '/api/a/b']) {
+      expect((await server.app.request(path, { headers })).status).toBe(403)
+    }
+    const allowed = await server.app.request('/api/a/b', {
+      headers: { ...headers, authorization: `Bearer ${server.token}` },
+    })
+    expect(allowed.status).toBe(200)
+    expect(await allowed.text()).toBe('nested')
+  })
+
+  test('trailing slash on api route', async () => {
+    const server = await createLocalServer({ app: 'tejika-test' })
+    close = server.close
+    server.app.get('/api/a', (ctx) => ctx.text('ok'))
+    const headers = {
+      host: new URL(server.url).host,
+      authorization: `Bearer ${server.token}`,
+    }
+    expect((await server.app.request('/api/a', { headers })).status).toBe(200)
+    expect((await server.app.request('/api/a/', { headers })).status).toBe(404)
+  })
+
   test('issues a token and gates /api by Host + token', async () => {
     const server = await createLocalServer({ app: 'tejika-test' })
     close = server.close

@@ -64,12 +64,13 @@ Replaces custom WebStream wrappers and stream helper libraries.
 
 Replaces jsonwebtoken, jose, or custom JWT/JWE implementations.
 
-- Composable identity type hierarchy: `Identity`, `SigningIdentity`, `DecryptingIdentity`, `FullIdentity`, `OwnIdentity`
+- Composable identity types: `Identity`, `SigningIdentity`, `KEMIdentity`, `FullIdentity`, `OwnIdentity`
+- `FullIdentity` and `createFullIdentity` provide signing only. Use `KEMIdentity` and X-Wing keys for key agreement.
 - Sign and verify JWT-like tokens with DID (Decentralized Identifier) issuers
-- JWE message-level encryption using ECDH-ES (X25519) key agreement + A256GCM content encryption
-- Envelope wrapping modes: `plain`, `jws`, `jws-in-jwe`, `jwe-in-jws` for different security levels
-- `TokenEncrypter` for targeting a recipient's DID or public key
+- HPKE JWE message-level encryption with X-Wing KEM through `@kokuin/jwe`
+- Envelope wrapping modes through `@kokuin/jwe`: `plain`, `jws`, `jws-in-jwe`, `jwe-in-jws`
 - Supports both signed and unsigned tokens
+- X-Wing long-form `did:peer:4` identifiers are about 2700 characters. Use `MAX_PEER4_LONG_FORM_LENGTH` from `@kokuin/token` for validation bounds.
 
 **When to use:** Authentication tokens, signed payloads, message-level encryption beyond transport TLS, any scenario requiring cryptographic verification or confidentiality. Use this instead of jsonwebtoken or jose.
 
@@ -80,6 +81,8 @@ Replaces custom RPC implementations, tRPC, or hand-rolled request/response patte
 - **`@enkaku/protocol`**: Define typed procedure definitions (request, event, stream, channel)
 - **`@enkaku/client`**: Type-safe client calls derived from protocol definitions
 - **`@enkaku/server`**: Handler registration with automatic type inference
+
+Handlers receive verified payloads with canonically sorted object keys. Avoid depending on the sender's property insertion order.
 
 Four procedure types:
 - **Request**: Standard request/response
@@ -182,4 +185,4 @@ For identity and key management, choose the appropriate keystore for the target 
 
 `@kokuin/deterministic` derives Ed25519 keys from a BIP39 mnemonic via SLIP-0010. It implements both `KeyStore<Uint8Array>` and `IdentityProvider<FullIdentity>`.
 
-`@kokuin/ledger-device` is a TypeScript client for a custom BOLOS app providing Ed25519 signing and X25519 ECDH. It implements `IdentityProvider<FullIdentity>`. Consumer provides the Ledger transport (`@ledgerhq/hw-transport-*`).
+`@kokuin/ledger-device` provides Ed25519 signing through `IdentityProvider<FullIdentity>` and exports X-Wing agreement seeds through `exportAgreementSeed()`. Consumer provides the Ledger transport (`@ledgerhq/hw-transport-*`).

@@ -1,4 +1,4 @@
-import { mkdtemp, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Hono } from 'hono'
@@ -39,6 +39,15 @@ describe('serveStaticSPA', () => {
 
   afterEach(() => {
     process.chdir(cwd)
+  })
+
+  test('static serves nested files', async () => {
+    await mkdir(join(dir, 'assets', 'x'), { recursive: true })
+    await writeFile(join(dir, 'assets', 'x', 'y.js'), 'export const nested = true')
+    serveStaticSPA(app, { dir, token: 'tok' })
+    const response = await app.request('/assets/x/y.js')
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe('export const nested = true')
   })
 
   test('serves the token-injected index at /', async () => {

@@ -202,8 +202,8 @@ catalogs:
       specifier: ^2.1.11
       version: 2.1.11
     '@hozon/db':
-      specifier: ^0.5.6
-      version: 0.5.6
+      specifier: ^0.5.8
+      version: 0.5.8
     '@hozon/node-sqlite':
       specifier: ^0.3.2
       version: 0.3.2
@@ -308,7 +308,7 @@ importers:
     dependencies:
       '@hozon/db':
         specifier: 'catalog:'
-        version: 0.5.6(@logtape/logtape@2.4.3)
+        version: 0.5.8(@logtape/logtape@2.4.3)
       '@hozon/node-sqlite':
         specifier: 'catalog:'
         version: 0.3.2
@@ -715,8 +715,8 @@ packages:
     resolution: {integrity: sha512-gut44wYSwXNvVpeb8e67TkV8nHhLG/T/+ZkeD3ovI4nrTwBonhJgx5Id2vKTkwDqQzftDNSc96GZwzzdtLqajA==}
     engines: {node: '>=24'}
 
-  '@hozon/db@0.5.6':
-    resolution: {integrity: sha512-ouZWTfgTdvUfrMTQ0gOzM0r9czLwCN6c1x+0ZIAG3zpNPx6NOEbf+PAEEITJzgZEsI/nO0TBkqJo7NV99LDGiA==}
+  '@hozon/db@0.5.8':
+    resolution: {integrity: sha512-/OdxEVBfyHQtvmXwx/yxzUUqZ/E7JxEP8KRswPfGFYN6P11vtlDn2t+a7qJap6vQ2Lbch6GOSj2JJKvsGR7PNQ==}
     engines: {node: '>=24'}
 
   '@hozon/node-sqlite@0.3.2':
@@ -1041,6 +1041,9 @@ packages:
 
   '@sozai/async@0.4.6':
     resolution: {integrity: sha512-ljNwHqgJjp9CP0+1IJHriLDlTZmEczIOG67mpcPSGzcxWVMy+Fd5qRh9CBGfNSu8HBd5BWnWTlwkrVse6sNVBQ==}
+
+  '@sozai/async@0.4.7':
+    resolution: {integrity: sha512-usfkVfesqTkwXhvSq6q79vJuXjdfX3AYU+cpJS+6Mqq8d49tNXxLel1Xu54Uf9YlcwgAug++NlWDl9ex/OGM5g==}
 
   '@sozai/bytes@0.1.0':
     resolution: {integrity: sha512-ADQhbN6mHjc7XePBh2W1Bo/fyTHSITRGlzgWmldcrbdmWIfNrf7LUpkrhB5b2u1rN/ijy8MFlEnl0ZRXwnwskg==}
@@ -1888,8 +1891,8 @@ packages:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
 
-  kysely@0.29.9:
-    resolution: {integrity: sha512-K48ErswC3MlIcBqR0pYIIEl+n9rIgwxgzaM1FxKHMXn7egxr1NHj7bCeF98mXl9A3/QoL5I7mo5S/mLXgeDgGA==}
+  kysely@0.29.10:
+    resolution: {integrity: sha512-iA90P/U8gpUd2LNn3rm4Y+aZnOdBkN+AWzHHgBPe8tVNC3BtOvmMY1uYngwFSK/bZ71a9b6EXY8hoEwAt2rgNA==}
     engines: {node: '>=22.0.0'}
 
   lightningcss-android-arm64@1.33.0:
@@ -2687,26 +2690,26 @@ snapshots:
 
   '@hozon/adapter@0.3.4':
     dependencies:
-      kysely: 0.29.9
+      kysely: 0.29.10
 
-  '@hozon/db@0.5.6(@logtape/logtape@2.4.3)':
+  '@hozon/db@0.5.8(@logtape/logtape@2.4.3)':
     dependencies:
       '@hozon/adapter': 0.3.4
-      '@sozai/async': 0.4.6
+      '@sozai/async': 0.4.7
       '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
-      kysely: 0.29.9
+      kysely: 0.29.10
     transitivePeerDependencies:
       - '@logtape/logtape'
 
   '@hozon/node-sqlite@0.3.2':
     dependencies:
       '@hozon/adapter': 0.3.4
-      kysely: 0.29.9
+      kysely: 0.29.10
 
   '@hozon/store-log@0.4.2(@logtape/logtape@2.4.3)':
     dependencies:
       '@hozon/adapter': 0.3.4
-      '@hozon/db': 0.5.6(@logtape/logtape@2.4.3)
+      '@hozon/db': 0.5.8(@logtape/logtape@2.4.3)
       '@sozai/codec': 0.5.0
       '@sozai/json': 0.4.0
     transitivePeerDependencies:
@@ -2715,7 +2718,7 @@ snapshots:
   '@hozon/store-telemetry@0.4.2(@logtape/logtape@2.4.3)':
     dependencies:
       '@hozon/adapter': 0.3.4
-      '@hozon/db': 0.5.6(@logtape/logtape@2.4.3)
+      '@hozon/db': 0.5.8(@logtape/logtape@2.4.3)
       '@sozai/json': 0.4.0
     transitivePeerDependencies:
       - '@logtape/logtape'
@@ -2977,6 +2980,8 @@ snapshots:
   '@sozai/async@0.4.3': {}
 
   '@sozai/async@0.4.6': {}
+
+  '@sozai/async@0.4.7': {}
 
   '@sozai/bytes@0.1.0': {}
 
@@ -3776,7 +3781,7 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  kysely@0.29.9: {}
+  kysely@0.29.10: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true

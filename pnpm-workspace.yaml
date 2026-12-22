@@ -4,14 +4,14 @@ packages:
 nodeLinker: hoisted
 
 catalog:
-  '@enkaku/client': ^0.23.11
-  '@enkaku/http-serve': ^0.23.5
-  '@enkaku/protocol': ^0.23.7
-  '@enkaku/server': ^0.23.8
-  '@enkaku/socket': ^0.23.3
-  '@hono/node-server': ^2.1.11
+  '@enkaku/client': ^0.23.16
+  '@enkaku/http-serve': ^0.23.9
+  '@enkaku/protocol': ^0.23.8
+  '@enkaku/server': ^0.23.14
+  '@enkaku/socket': ^0.23.5
+  '@hono/node-server': ^2.1.13
   '@hozon/db': ^0.5.8
-  '@hozon/node-sqlite': ^0.3.2
+  '@hozon/node-sqlite': ^0.3.3
   '@hozon/store-log': ^0.4.2
   '@hozon/store-telemetry': ^0.4.2
   '@inkjs/ui': ^2.0.0
@@ -23,13 +23,13 @@ catalog:
   commander: ^15.1.0
   env-paths: ^4.0.0
   get-port: ^7.2.0
-  hono: ^5.0.0
+  hono: ^5.0.4
   ink: ^8.0.0
   ink-testing-library: ^4.0.0
   nano-spawn: ^3.0.0
   node-pty: ^1.1.0
   react: ^19.3.0
-  strip-ansi: ^7.2.0
+  strip-ansi: ^8.0.0
 
 catalogMode: manual
 

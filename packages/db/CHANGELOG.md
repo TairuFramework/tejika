@@ -1,5 +1,11 @@
 # @tejika/db
 
+## 0.5.1
+
+### Patch Changes
+
+- Type the `stores` of `openLocalDatabase` as `Array<AnyStoreDefinition>`, so stores with their own tables are accepted with Kysely 0.29.10.
+
 ## 0.5.0
 
 ### Minor Changes

@@ -26,6 +26,10 @@
   dir: packages/db
   intents:
     - stack-enkaku-0-23
+"@tejika/db@0.5.1":
+  dir: packages/db
+  intents:
+    - any-store-definition
 "@tejika/env@0.5.0":
   dir: packages/env
   intents:

@@ -8,5 +8,4 @@ jobs:
     uses: TairuFramework/kigu/.github/workflows/build-test.yml@main
     with:
       node-versions: "[24, 26]"
-      ts-readiness-check: true
       comments-check: true

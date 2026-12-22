@@ -1,9 +1,8 @@
 {
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
-      "@tejika/*": ["packages/*"]
+      "@tejika/*": ["./packages/*"]
     },
     "noEmit": true
   }

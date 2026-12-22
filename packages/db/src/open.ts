@@ -1,6 +1,6 @@
 import { mkdir } from 'node:fs/promises'
 import { dirname } from 'node:path'
-import { HozonDB, type HozonDBParams, type StoreDefinition } from '@hozon/db'
+import { type AnyStoreDefinition, HozonDB, type HozonDBParams } from '@hozon/db'
 import { NodeSQLiteAdapter, type SQLitePragmas } from '@hozon/node-sqlite'
 import { getDatabasePath } from '@tejika/env'
 
@@ -8,7 +8,7 @@ export type OpenLocalDatabaseParams = {
   app: string
   name?: string
   path?: string
-  stores: Array<StoreDefinition<unknown, unknown>>
+  stores: Array<AnyStoreDefinition>
   tablePrefix?: string
   logger?: HozonDBParams['logger']
   pragmas?: SQLitePragmas

@@ -25,6 +25,20 @@ depends on `@enkaku/server` directly (see the example below).
 - `spawnDaemon` — spawn the detached daemon process and wait for its socket,
   surfacing a boot crash as a `DaemonBootError` instead of a bare timeout.
 
+## Daemon errors
+
+| Error | Code | Reason | Category |
+| --- | --- | --- | --- |
+| `DaemonAlreadyRunningError` | `TJ06` | `DAEMON_ALREADY_RUNNING` | `conflict` |
+| `DaemonBootError` | `TJ01` | `DAEMON_BOOT_FAILED` | `internal` |
+| Daemon connection timeout | `TJ08` | `DAEMON_CONNECT_TIMEOUT` | `unavailable` |
+
+Use `instanceof` to narrow the two classes before reading `pid`, `socketPath`
+or `logPath`. Use `ProcessErrors.isDirect(error, 'DAEMON_CONNECT_TIMEOUT')`
+to detect a connection that timed out before the socket opened. No request
+was sent, so `ensureDaemon` can start the daemon or retry the connection.
+The operating system can still report `ETIMEDOUT`.
+
 ## Examples
 
 ### `runDaemon`

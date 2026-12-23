@@ -10,6 +10,7 @@ import type {
 import { connectSocket, SocketTransport } from '@enkaku/socket'
 import { getSocketPath } from '@tejika/env'
 
+import { ProcessErrors } from './error-registry.js'
 import type { ConnectSocket } from './socket.js'
 
 const RECONNECT_BASE_MS = 250
@@ -43,9 +44,8 @@ export async function connectWithTimeout(
 ): Promise<Socket> {
   const expiry = new AbortController()
   const timer = setTimeout(() => {
-    const err = new Error(`Timed out connecting to ${socketPath}`) as NodeJS.ErrnoException
-    err.code = 'ETIMEDOUT'
-    expiry.abort(err)
+    const message = `Timed out connecting to ${socketPath}`
+    expiry.abort(ProcessErrors.create('DAEMON_CONNECT_TIMEOUT', { message }))
   }, timeoutMs)
   try {
     return await connect(socketPath, {

@@ -83,12 +83,12 @@ describe('connectWithTimeout', () => {
       })
     })
 
-  test('a timed-out connect rejects with an ETIMEDOUT-coded error', async () => {
-    const err = await connectWithTimeout('/nope.sock', 20, stalledConnect).catch(
-      (caught: unknown) => caught,
-    )
-    expect((err as NodeJS.ErrnoException).code).toBe('ETIMEDOUT')
-    expect((err as Error).message).toMatch(/Timed out connecting/)
+  test('a timed-out connect rejects with a daemon connect timeout', async () => {
+    await expect(connectWithTimeout('/nope.sock', 20, stalledConnect)).rejects.toMatchObject({
+      code: 'TJ08',
+      reason: 'DAEMON_CONNECT_TIMEOUT',
+      message: expect.stringMatching(/^Timed out connecting/),
+    })
   })
 
   test("a caller abort abandons the connect and keeps the caller's own reason", async () => {

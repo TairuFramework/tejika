@@ -1,4 +1,6 @@
+import { once } from 'node:events'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -7,7 +9,7 @@ import type { Client } from '@enkaku/client'
 import { appEnvVar } from '@tejika/env'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { createDaemonClient } from '../src/client.js'
+import { connectWithTimeout, createDaemonClient } from '../src/client.js'
 import { connectWithRetry, ensureDaemon } from '../src/controller.js'
 import { createDeadline } from '../src/deadline.js'
 import { stopDaemon } from '../src/stop.js'
@@ -57,6 +59,71 @@ afterEach(async () => {
   await stopDaemon({ app: APP, pidPath }).catch(() => {})
   delete process.env[PID_PATH_VAR]
   rmSync(dir, { recursive: true, force: true })
+})
+
+async function connectTimeout() {
+  const result = await settle(
+    connectWithTimeout(
+      socketPath,
+      10,
+      (_path, opts) =>
+        new Promise<never>((_resolve, reject) => {
+          opts?.signal?.addEventListener('abort', () => reject(opts.signal?.reason), { once: true })
+        }),
+    ),
+  )
+  if (result.status === 'fulfilled') throw new Error('Expected a connect timeout')
+  return result.reason as Error
+}
+
+function systemError(code: string) {
+  return Object.assign(new Error(code), { code })
+}
+
+test.each(['ECONNREFUSED', 'ENOENT', 'ENOTSOCK', 'ETIMEDOUT', 'connect timeout'])(
+  'connectWithRetry retries %s',
+  async (failure) => {
+    const server = createServer()
+    server.listen(socketPath)
+    await once(server, 'listening')
+    try {
+      const error = failure === 'connect timeout' ? await connectTimeout() : systemError(failure)
+      const spy = vi.mocked(createDaemonClient).mockClear().mockRejectedValueOnce(error)
+      const client = await connectWithRetry<PingProtocol>(
+        options(),
+        socketPath,
+        createDeadline(2000),
+      )
+      await client.dispose()
+      expect(spy).toHaveBeenCalledTimes(2)
+    } finally {
+      server.close()
+    }
+  },
+)
+
+test.each([
+  ['EACCES', systemError('EACCES')],
+  ['ECONNRESET', systemError('ECONNRESET')],
+  ['plain error', new Error()],
+  ['wrapped ECONNREFUSED', new Error('wrapped', { cause: systemError('ECONNREFUSED') })],
+  ['caller abort', new DOMException('Cancelled', 'AbortError')],
+] as const)('connectWithRetry propagates %s', async (_label, error) => {
+  const spy = vi.mocked(createDaemonClient).mockClear().mockRejectedValueOnce(error)
+  await expect(
+    connectWithRetry<PingProtocol>(options(), socketPath, createDeadline(2000)),
+  ).rejects.toBe(error)
+  expect(spy).toHaveBeenCalledTimes(1)
+})
+
+test('ensureDaemon starts a daemon after a stalled connect', { timeout: 30_000 }, async () => {
+  vi.mocked(createDaemonClient).mockRejectedValueOnce(await connectTimeout())
+  const client = await ensureDaemon<PingProtocol>(options())
+  try {
+    await expect(client.request('ping')).resolves.toBe('pong')
+  } finally {
+    await client.dispose()
+  }
 })
 
 test('spawns a daemon and returns a working client', { timeout: 30_000 }, async () => {

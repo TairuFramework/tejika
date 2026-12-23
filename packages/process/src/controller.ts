@@ -5,6 +5,7 @@ import { getSocketPath } from '@tejika/env'
 
 import { createDaemonClient } from './client.js'
 import { createDeadline, type Deadline } from './deadline.js'
+import { ProcessErrors } from './error-registry.js'
 import { spawnDaemon } from './spawn.js'
 
 const DEFAULT_TIMEOUT_MS = 10_000
@@ -27,7 +28,10 @@ export type EnsureDaemonOptions = {
 const CONNECT_CODES = new Set(['ECONNREFUSED', 'ENOENT', 'ENOTSOCK', 'ETIMEDOUT'])
 
 function isConnectError(err: unknown): boolean {
-  return CONNECT_CODES.has((err as NodeJS.ErrnoException).code ?? '')
+  return (
+    ProcessErrors.isDirect(err, 'DAEMON_CONNECT_TIMEOUT') ||
+    CONNECT_CODES.has((err as NodeJS.ErrnoException).code ?? '')
+  )
 }
 
 export async function connectWithRetry<Protocol extends ProtocolDefinition>(

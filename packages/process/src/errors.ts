@@ -1,21 +1,20 @@
-export class DaemonAlreadyRunningError extends Error {
-  #code = 'DAEMON_ALREADY_RUNNING' as const
+import { CodedError } from '@sozai/error'
+
+import { ProcessErrors } from './error-registry.js'
+
+export class DaemonAlreadyRunningError extends CodedError {
   #pid?: number
   #socketPath: string
 
   constructor(pid: number | undefined, socketPath: string) {
-    super(
+    const message =
       pid == null
         ? `daemon already running (unknown pid, socket ${socketPath})`
-        : `daemon already running (pid ${pid}, socket ${socketPath})`,
-    )
+        : `daemon already running (pid ${pid}, socket ${socketPath})`
+    super(ProcessErrors.params('DAEMON_ALREADY_RUNNING', { message }))
     this.name = 'DaemonAlreadyRunningError'
     this.#pid = pid
     this.#socketPath = socketPath
-  }
-
-  get code(): 'DAEMON_ALREADY_RUNNING' {
-    return this.#code
   }
 
   get pid(): number | undefined {
@@ -27,18 +26,19 @@ export class DaemonAlreadyRunningError extends Error {
   }
 }
 
-export class DaemonBootError extends Error {
-  #code = 'DAEMON_BOOT_FAILED' as const
+export class DaemonBootError extends CodedError {
   #logPath: string
 
   constructor(message: string, details: { logPath: string; cause?: unknown }) {
-    super(`${message} — see ${details.logPath}`, { cause: details.cause })
+    const { logPath, ...options } = details
+    super(
+      ProcessErrors.params('DAEMON_BOOT_FAILED', {
+        ...options,
+        message: `${message} — see ${logPath}`,
+      }),
+    )
     this.name = 'DaemonBootError'
-    this.#logPath = details.logPath
-  }
-
-  get code(): 'DAEMON_BOOT_FAILED' {
-    return this.#code
+    this.#logPath = logPath
   }
 
   get logPath(): string {

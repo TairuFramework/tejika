@@ -9,6 +9,7 @@ export {
 export { type EnsureDaemonOptions, ensureDaemon } from './controller.js'
 export { type DaemonHandle, type RunDaemonOptions, runDaemon } from './daemon.js'
 export { createDeadline, type Deadline } from './deadline.js'
+export { ProcessErrors } from './error-registry.js'
 export { DaemonAlreadyRunningError, DaemonBootError } from './errors.js'
 export {
   type ConnectSocket,

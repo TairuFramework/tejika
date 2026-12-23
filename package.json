@@ -11,6 +11,7 @@
     "build:types": "turbo run build:types",
     "build:types:ci": "pnpm run -r build:types:ci",
     "check:comments": "kigu-check-comments check",
+    "check:error-codes": "kigu-check-error-codes check",
     "format": "biome format --write .",
     "lint": "biome check --write ./packages",
     "lint:ci": "biome ci .",
@@ -20,7 +21,7 @@
     "test:types": "turbo run test:types"
   },
   "devDependencies": {
-    "@kigu/dev": "^0.4.1"
+    "@kigu/dev": "^0.4.2"
   },
   "packageManager": "pnpm@12.30.1"
 }

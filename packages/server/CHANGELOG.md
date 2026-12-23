@@ -1,5 +1,15 @@
 # @tejika/server
 
+## 0.7.0
+
+### Minor Changes
+
+- Export `ProcessErrors` and give daemon failures shared error codes.
+  `DaemonAlreadyRunningError.code` is now `TJ06` and `DaemonBootError.code` is
+  `TJ01`. Use `reason` for the previous values or narrow by class with `instanceof`.
+  A daemon connect timeout now has code `TJ08` and reason `DAEMON_CONNECT_TIMEOUT`
+  in place of `ETIMEDOUT`. System timeouts still trigger retries.
+
 ## 0.6.2
 
 ### Patch Changes

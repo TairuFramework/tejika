@@ -10,6 +10,10 @@
   dir: packages/cli
   intents:
     - curvy-kings-count
+"@tejika/cli@0.7.0":
+  dir: packages/cli
+  intents:
+    - coded-errors
 "@tejika/db@0.1.0":
   dir: packages/db
   intents:
@@ -74,6 +78,10 @@
   dir: packages/process
   intents:
     - kokuin-0-9
+"@tejika/process@0.8.0":
+  dir: packages/process
+  intents:
+    - coded-errors
 "@tejika/server@0.4.1":
   dir: packages/server
   intents:
@@ -98,6 +106,10 @@
   dir: packages/server
   intents:
     - hono-5
+"@tejika/server@0.7.0":
+  dir: packages/server
+  intents:
+    - coded-errors
 "@tejika/test@0.4.1":
   dir: packages/test
   intents:
@@ -110,6 +122,10 @@
   dir: packages/test
   intents:
     - curvy-kings-count
+"@tejika/test@0.6.0":
+  dir: packages/test
+  intents:
+    - coded-errors
 "@tejika/ui@0.4.1":
   dir: packages/ui
   intents:

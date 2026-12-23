@@ -1,5 +1,8 @@
 ---
-'@tejika/process': patch
+'@tejika/cli': minor
+'@tejika/process': minor
+'@tejika/server': minor
+'@tejika/test': minor
 ---
 
 Export `ProcessErrors` and give daemon failures shared error codes.

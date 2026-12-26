@@ -7,172 +7,172 @@ importers:
     configDependencies: {}
     packageManagerDependencies:
       pnpm:
-        specifier: 12.30.1
-        version: 12.30.1
+        specifier: 12.31.0
+        version: 12.31.0
 
 packages:
 
-  '@pnpm/exe.android-arm64@12.30.1':
-    resolution: {integrity: sha512-vP//qLNR13NEMyt2k7IugSKuo0J8txrborD8n81V5TToAIprkJl59xlsgTVwWHAop5sF9PjnqPa2+Gzkrzl8/A==}
+  '@pnpm/exe.android-arm64@12.31.0':
+    resolution: {integrity: sha512-myc3sYU2sGtWKwjdAGNvrC0WnKivnc7DQATat9uV09EhvHV42u5hzbD6E261g51cTYsLBLlWPi0c6Tk9iRmjfw==}
     cpu: [arm64]
     os: [android]
 
-  '@pnpm/exe.android-x64@12.30.1':
-    resolution: {integrity: sha512-h25bPUH/RcVOcL4btwGCSmoVqlh39zMemquDYoV6qvlg7G8JPywgr4BDwZO4mbOrrbUtjQ3huRaxXFgbJhYeFg==}
+  '@pnpm/exe.android-x64@12.31.0':
+    resolution: {integrity: sha512-wa9e51sHh04Ug2HlLRJLVIPHeVoq0NyLQuti7/9PZGTrVlxZSfMh/z1+x1QXUWuxV44bgPnyvmYL3PL7T+QYpw==}
     cpu: [x64]
     os: [android]
 
-  '@pnpm/exe.darwin-arm64@12.30.1':
-    resolution: {integrity: sha512-rnNTOxN6qZ+RfaJ6Dzz9DYBJ+RAL5vsnpOQMhUMZEreDoi1HRQrGKTQkPSFh9heSIOpsDEULIe0pejVuWx1kBA==}
+  '@pnpm/exe.darwin-arm64@12.31.0':
+    resolution: {integrity: sha512-3lh5EZ3/x7mqcmhMcPeQNesUEP7cshw/xi2hiC7Agsv0MtFXaDuEYXSBafADmVjh04zKNQSbDoM3sLvnujHSiw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@pnpm/exe.darwin-x64@12.30.1':
-    resolution: {integrity: sha512-Fo0assAvE6GwhIs1T5G85y66SEpJnZlSxKMvE1FhF7HZK8SI+jP17iZZ1iBSJerhrG3sRbmXAdxPADRWVfXDzg==}
+  '@pnpm/exe.darwin-x64@12.31.0':
+    resolution: {integrity: sha512-n42JtIdYRR2a+hjSscRH18q0igZPhr5mX8DOyRpRBX48pRwgRftlarqQwZZQ4etadE17+NHJX3rlS77940fWCQ==}
     cpu: [x64]
     os: [darwin]
 
-  '@pnpm/exe.freebsd-x64@12.30.1':
-    resolution: {integrity: sha512-xX1uIi8cOgrqXD+FG7se+7L/cXh2rQxRxnfOEZWe1T6FF0bS46q5lfzK846UoQVsKIHtBn02hpWX8X263hulLQ==}
+  '@pnpm/exe.freebsd-x64@12.31.0':
+    resolution: {integrity: sha512-7j5KJQBz5rlB4lmHP4IKdd598kUDSzyETEW7pUHMcqHTO5Ofwt461b4S8D0H4p2BNqL9k8PyYGJffl7elb+hZQ==}
     cpu: [x64]
     os: [freebsd]
 
-  '@pnpm/exe.linux-arm64-musl@12.30.1':
-    resolution: {integrity: sha512-ekXoLYK9QA8SNjtjGbO88qP5o8foZOVIM/EvgaZZ2UwEKA83Ww9HWlJ4CP7fQgJnh77KoXD6T+z7xESlzmvbaQ==}
+  '@pnpm/exe.linux-arm64-musl@12.31.0':
+    resolution: {integrity: sha512-LNjpKM5x3Nu2LqIHfn1QBD6CssAPcpUeOlnwPW8+hTEl9SXm+X0GIm749YiI4e8ZEKCvUgnkJCtNjA3CRCMAlg==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-arm64@12.30.1':
-    resolution: {integrity: sha512-3SiAKy6D4+Fs7jy3xNIdL1bt1Ag9DD8K5FGBhEV5ouMZXJ8XBcBEdqZrdypwoU3r58m/nd9qy9pRkaMwnapeRg==}
+  '@pnpm/exe.linux-arm64@12.31.0':
+    resolution: {integrity: sha512-zsHXvsTqMDcydOY6DGD4JeNqWJD74IGPk+UodofXCAqBQza1BKnatmJJgoryqP6Mspnc4+cIdGXSlykB4mwbHg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-loong64@12.30.1':
-    resolution: {integrity: sha512-l3gd+nA85+MrVu/2xKQ86vUhDNQiBUhWv8oSpUAoBopdub1+W3DxQnCkmqmHLcoH8RH9qWdCxKeNFI5VOGlELw==}
+  '@pnpm/exe.linux-loong64@12.31.0':
+    resolution: {integrity: sha512-3t6Kf8E0i2BGAfuZrlDhW+ss66MhtCMvS0wN8F50FD/Mj6v/TjoVVnC0NW2XOYvjDDPIGnAcE18nYeHQQqo80w==}
     cpu: [loong64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-ppc64@12.30.1':
-    resolution: {integrity: sha512-xU0tWYGWKV6StXo4dnbXpfkz16Pa0XFnt2FoN25TNUSEXJE81GtOIfypy0B9rM0uYHCG+h0M0pHZhSm/5AFeTw==}
+  '@pnpm/exe.linux-ppc64@12.31.0':
+    resolution: {integrity: sha512-vThFJ1mSUaT0XpBKDk4/TPLU2pKI0KBH1psQx755ulvv5kQKBrzHbibSEV9+2FBIsAse/ZUELb5/Hf7sfvdNLQ==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-riscv64@12.30.1':
-    resolution: {integrity: sha512-V7OxFl3FBtXDrpNtPTltfBDRDqmhZyWOavQ5N8egcJPKeFSp4KFan1cXHDIG9yTJVviL1YttlX2joJPL1ZEfIw==}
+  '@pnpm/exe.linux-riscv64@12.31.0':
+    resolution: {integrity: sha512-hbwxUdpoAvwvS4hGAXgKeaTZobHvE5UpuaMkuEN58x7hwAN/WgG0vm5kATtvfm0YCP+0lS0xn0u9QHrsyCFYzQ==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-s390x@12.30.1':
-    resolution: {integrity: sha512-CXyJcKULCOWckdJGFV2zukres45JigcZo6eCY2pNNRfDqO9nvUGKCFxdigLinkINAXtfZJyvO+Zb9AEZaE4Vmw==}
+  '@pnpm/exe.linux-s390x@12.31.0':
+    resolution: {integrity: sha512-El49fqB5a4pHQXIf4eX+OzWb7+3ehVbiWBAkLp2eZVr3NDPbacR+2L8sC01nk+iljtypSTzOQcIxapMZuzV2Aw==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-x64-musl@12.30.1':
-    resolution: {integrity: sha512-LscuMHK2bXLBdDZFRmuNz6oNxFXtbdCxRZ4A5r0gEkhAhRa289H0addQWcWS55QrRA/scZ4sa/iFFfxqLmjwjw==}
+  '@pnpm/exe.linux-x64-musl@12.31.0':
+    resolution: {integrity: sha512-50WiKd0HLE2qx21OzK+l1WBGOxJJlyE7d/Cg++UH6WLxIxptK7RNbHbF7pgz0qXtOtZP5pUKLf/W1CpK3iRlMg==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-x64@12.30.1':
-    resolution: {integrity: sha512-WMPwIwsKex7d1yHcJt+cbaDV3cgqG26kVf3+0D4lk0UbjdPwi2OpTh2lj7XaeC9yLvcY4ymwwDaK6P+TLrP5aQ==}
+  '@pnpm/exe.linux-x64@12.31.0':
+    resolution: {integrity: sha512-FbXjzFxWxRxmNgeD6M6/YIHQuA+z3/hyvlPqCvrfe8aN0vekv+QUp7FrutIwqd2iqhOSuZWQHCTulRdCV/Qz6g==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.netbsd-x64@12.30.1':
-    resolution: {integrity: sha512-YAT0Yzlg6zDy11sbHtIcsgWU7NX8kkLfldk2P8s7wKoD9StrTh6QKJ4Rhzobcb83T2takEBNaw5GdnmzlqsA+g==}
+  '@pnpm/exe.netbsd-x64@12.31.0':
+    resolution: {integrity: sha512-9ZUyCb9MhLbHXiug3cxupBccda4n8OBFzOEfEe50tC2DUmS6lrfpeznHsi0k5DrNMpW9zuQs46/dGoRnUdl1oQ==}
     cpu: [x64]
     os: [netbsd]
 
-  '@pnpm/exe.win32-arm64@12.30.1':
-    resolution: {integrity: sha512-1/3NrPc+MHdlyX3G4O5bwLEduGW70XL60bEO3MROFg6mfbPoL68MewkRKFpgTQHvAjWdDhQB0Q+meGgTlee3Qg==}
+  '@pnpm/exe.win32-arm64@12.31.0':
+    resolution: {integrity: sha512-wb17+z33doGg4urel6mlxqF+DeA7nuD05fgtRrXt+zDZeXDkyReEh5t16S4SiKt9bPcixhRO2CcxXkSlvpSkHA==}
     cpu: [arm64]
     os: [win32]
 
-  '@pnpm/exe.win32-x64@12.30.1':
-    resolution: {integrity: sha512-Hbt0eh8yhs+cVO++47lpDbIa37CzlNEWWl+eS9UZh1BNpwdxtF33S0A905EoIbDGq+h773UYqAHBjdiHm2RE1Q==}
+  '@pnpm/exe.win32-x64@12.31.0':
+    resolution: {integrity: sha512-Nhj88NukbtfxL4tkH7S050ALVyNWASRIUnWaWccd4QRcDEansWbirYajrm/FeZt+VLz4gmi9lUGNi78wl0vT6Q==}
     cpu: [x64]
     os: [win32]
 
-  pnpm@12.30.1:
-    resolution: {integrity: sha512-0JdxXTt7A5M0KP4GdNvOvY/rpz0IoF2eAoATiEa0rv7PVti/gJ/KDNfnNi8o4Wy1/dX82e/9W0QmnamJXUrHqQ==}
+  pnpm@12.31.0:
+    resolution: {integrity: sha512-kM3+6MZe+YIIFSUmk7DKFNFrsVKD+1cp2Cs33DPEb2mg3CU5wMyop/c3paHiCjUdYwYRzggJUE+CTap+NvS50A==}
     engines: {node: '>=18'}
     hasBin: true
 
 snapshots:
 
-  '@pnpm/exe.android-arm64@12.30.1':
+  '@pnpm/exe.android-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.android-x64@12.30.1':
+  '@pnpm/exe.android-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.darwin-arm64@12.30.1':
+  '@pnpm/exe.darwin-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.darwin-x64@12.30.1':
+  '@pnpm/exe.darwin-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.freebsd-x64@12.30.1':
+  '@pnpm/exe.freebsd-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-arm64-musl@12.30.1':
+  '@pnpm/exe.linux-arm64-musl@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-arm64@12.30.1':
+  '@pnpm/exe.linux-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-loong64@12.30.1':
+  '@pnpm/exe.linux-loong64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-ppc64@12.30.1':
+  '@pnpm/exe.linux-ppc64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-riscv64@12.30.1':
+  '@pnpm/exe.linux-riscv64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-s390x@12.30.1':
+  '@pnpm/exe.linux-s390x@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-x64-musl@12.30.1':
+  '@pnpm/exe.linux-x64-musl@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-x64@12.30.1':
+  '@pnpm/exe.linux-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.netbsd-x64@12.30.1':
+  '@pnpm/exe.netbsd-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.win32-arm64@12.30.1':
+  '@pnpm/exe.win32-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.win32-x64@12.30.1':
+  '@pnpm/exe.win32-x64@12.31.0':
     optional: true
 
-  pnpm@12.30.1:
+  pnpm@12.31.0:
     optionalDependencies:
-      '@pnpm/exe.android-arm64': 12.30.1
-      '@pnpm/exe.android-x64': 12.30.1
-      '@pnpm/exe.darwin-arm64': 12.30.1
-      '@pnpm/exe.darwin-x64': 12.30.1
-      '@pnpm/exe.freebsd-x64': 12.30.1
-      '@pnpm/exe.linux-arm64': 12.30.1
-      '@pnpm/exe.linux-arm64-musl': 12.30.1
-      '@pnpm/exe.linux-loong64': 12.30.1
-      '@pnpm/exe.linux-ppc64': 12.30.1
-      '@pnpm/exe.linux-riscv64': 12.30.1
-      '@pnpm/exe.linux-s390x': 12.30.1
-      '@pnpm/exe.linux-x64': 12.30.1
-      '@pnpm/exe.linux-x64-musl': 12.30.1
-      '@pnpm/exe.netbsd-x64': 12.30.1
-      '@pnpm/exe.win32-arm64': 12.30.1
-      '@pnpm/exe.win32-x64': 12.30.1
+      '@pnpm/exe.android-arm64': 12.31.0
+      '@pnpm/exe.android-x64': 12.31.0
+      '@pnpm/exe.darwin-arm64': 12.31.0
+      '@pnpm/exe.darwin-x64': 12.31.0
+      '@pnpm/exe.freebsd-x64': 12.31.0
+      '@pnpm/exe.linux-arm64': 12.31.0
+      '@pnpm/exe.linux-arm64-musl': 12.31.0
+      '@pnpm/exe.linux-loong64': 12.31.0
+      '@pnpm/exe.linux-ppc64': 12.31.0
+      '@pnpm/exe.linux-riscv64': 12.31.0
+      '@pnpm/exe.linux-s390x': 12.31.0
+      '@pnpm/exe.linux-x64': 12.31.0
+      '@pnpm/exe.linux-x64-musl': 12.31.0
+      '@pnpm/exe.netbsd-x64': 12.31.0
+      '@pnpm/exe.win32-arm64': 12.31.0
+      '@pnpm/exe.win32-x64': 12.31.0
 
 ---
 lockfileVersion: '9.0'
@@ -184,29 +184,29 @@ settings:
 catalogs:
   default:
     '@enkaku/client':
-      specifier: ^0.24.0
-      version: 0.24.0
+      specifier: ^0.24.2
+      version: 0.24.2
     '@enkaku/http-serve':
-      specifier: ^0.24.0
-      version: 0.24.0
+      specifier: ^0.24.1
+      version: 0.24.1
     '@enkaku/protocol':
-      specifier: ^0.24.0
-      version: 0.24.0
+      specifier: ^0.24.2
+      version: 0.24.2
     '@enkaku/server':
-      specifier: ^0.24.0
-      version: 0.24.0
+      specifier: ^0.24.2
+      version: 0.24.2
     '@enkaku/socket':
       specifier: ^0.24.0
       version: 0.24.0
     '@hono/node-server':
-      specifier: ^2.1.13
-      version: 2.1.13
+      specifier: ^2.2.0
+      version: 2.2.0
     '@hozon/db':
       specifier: ^0.5.8
       version: 0.5.8
     '@hozon/node-sqlite':
-      specifier: ^0.3.3
-      version: 0.3.3
+      specifier: ^0.3.4
+      version: 0.3.4
     '@hozon/store-log':
       specifier: ^0.4.2
       version: 0.4.2
@@ -223,8 +223,8 @@ catalogs:
       specifier: ^2.4.3
       version: 2.4.3
     '@sozai/error':
-      specifier: ^0.1.0
-      version: 0.1.0
+      specifier: ^0.1.1
+      version: 0.1.1
     '@sozai/json':
       specifier: ^0.4.2
       version: 0.4.2
@@ -320,7 +320,7 @@ importers:
         version: 0.5.8(@logtape/logtape@2.4.3)
       '@hozon/node-sqlite':
         specifier: 'catalog:'
-        version: 0.3.3
+        version: 0.3.4
       '@tejika/env':
         specifier: workspace:^
         version: link:../env
@@ -374,19 +374,19 @@ importers:
     dependencies:
       '@enkaku/client':
         specifier: 'catalog:'
-        version: 0.24.0(@logtape/logtape@2.4.3)
+        version: 0.24.2(@logtape/logtape@2.4.3)
       '@enkaku/protocol':
         specifier: 'catalog:'
-        version: 0.24.0(@logtape/logtape@2.4.3)
+        version: 0.24.2(@logtape/logtape@2.4.3)
       '@enkaku/server':
         specifier: 'catalog:'
-        version: 0.24.0(@logtape/logtape@2.4.3)
+        version: 0.24.2(@logtape/logtape@2.4.3)
       '@enkaku/socket':
         specifier: 'catalog:'
         version: 0.24.0(@logtape/logtape@2.4.3)
       '@sozai/error':
         specifier: 'catalog:'
-        version: 0.1.0
+        version: 0.1.1
       '@sozai/lock':
         specifier: 'catalog:'
         version: 0.1.2
@@ -405,13 +405,13 @@ importers:
     dependencies:
       '@enkaku/http-serve':
         specifier: 'catalog:'
-        version: 0.24.0(@logtape/logtape@2.4.3)
+        version: 0.24.1(@logtape/logtape@2.4.3)
       '@enkaku/protocol':
         specifier: 'catalog:'
-        version: 0.24.0(@logtape/logtape@2.4.3)
+        version: 0.24.2(@logtape/logtape@2.4.3)
       '@hono/node-server':
         specifier: 'catalog:'
-        version: 2.1.13(hono@5.0.5)
+        version: 2.2.0(hono@5.0.5)
       '@tejika/env':
         specifier: workspace:^
         version: link:../env
@@ -440,7 +440,7 @@ importers:
     devDependencies:
       '@enkaku/server':
         specifier: 'catalog:'
-        version: 0.24.0(@logtape/logtape@2.4.3)
+        version: 0.24.2(@logtape/logtape@2.4.3)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -546,26 +546,26 @@ packages:
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
 
-  '@enkaku/client@0.24.0':
-    resolution: {integrity: sha512-in6Ks6jHL1i2eps92hhS9h6qce3B4Lqi7WMoS0qf0mycdh3lQntcDQ26JmKYNwgclnBg2ezFe0737UpsyN0XEA==}
+  '@enkaku/client@0.24.2':
+    resolution: {integrity: sha512-BpAR3jcfhhTomkGpH6H7s+0a4fO+0Ya7/X6GMjRHTEboISLQKWFvfEjFIZ5WJuzIoeE2oc66n0pQMu6nblGSGg==}
 
-  '@enkaku/http-serve@0.24.0':
-    resolution: {integrity: sha512-CPEX7wWPA9eOxPqjEitoAHNT84UUbFWK5pWkgOkVfulqqv8eTGdvo/sAizTWM+tYaDcBG3Zq40gW2b21wk7eUA==}
+  '@enkaku/http-serve@0.24.1':
+    resolution: {integrity: sha512-5mXxEH9jJex5EENYVs2QhacmSo3EVNj6GhU+d2X57misoVl+Tu4gnWGXk/mnkL2YgXRvuGtB0UQSp/T04AmX/w==}
 
   '@enkaku/otel@0.23.3':
     resolution: {integrity: sha512-uyLJxxo07idmCa9MU15eCyYdMQD2zBXLrQYPYGojjXV+gDtrAGgiV4QL0vKyIzJ3wCUizC6YZr9103kCPQKwPg==}
 
-  '@enkaku/protocol@0.24.0':
-    resolution: {integrity: sha512-H46eLsabiLTKJlOo+0eWEPM9xrMAlvFSDbhWRTj9RhWi4jUnfd5q/FeYVWt2FdH43M0CrFnGntHnsCTHBGIjRw==}
+  '@enkaku/protocol@0.24.2':
+    resolution: {integrity: sha512-WD0eRUZY7Ag8CvNFj2EM8pysiwZA3kESVw96HI4gwgGHolZf4KmuPkXUytU7u9bLm4bZbYz2GvcwL6axC9jxJg==}
 
-  '@enkaku/server@0.24.0':
-    resolution: {integrity: sha512-Bw9bfnpz7WvoCYCzAFQp5VlxcumakRHR4lwTOojDAmC87wB2pBIQd9z89gDF7XkvZ9+25sev3EPaZUEbWuUe6w==}
+  '@enkaku/server@0.24.2':
+    resolution: {integrity: sha512-Fbtey1WGrmsInBQUXG6dVq20B7pXpXHTlNAW8r3HY85Vt9ENSmmjc0Gv+YpTZwT1lIDlGbJkybrDn8jydm35zw==}
 
   '@enkaku/socket@0.24.0':
     resolution: {integrity: sha512-Y3fW8bQJhPRfWMDGlBesvJr7RkwsVEugZo55VaB/C3BavhGL55xXtBfxcfQrxf5DDkMIPxtVDmG6N82on4S8Tg==}
 
-  '@enkaku/transport@0.24.0':
-    resolution: {integrity: sha512-ffesoaEAjdsCTPZQfT+voyEOdaKlzBCuT/1Gq43MSVmSyS9lrzHkFjxWtAtQFyA46RqvI4dHm2sRGK3gr1K2vw==}
+  '@enkaku/transport@0.24.1':
+    resolution: {integrity: sha512-pha+9fszS8WKcH/nXSXwBqT79zFNhIsVRkueuUeVj+ddZ9tE2HL5hslyrdj/ftTeT4hmwQDiTQfUetugw/Cb0Q==}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -723,22 +723,22 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@hono/node-server@2.1.13':
-    resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
-    engines: {node: '>=20'}
+  '@hono/node-server@2.2.0':
+    resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
-  '@hozon/adapter@0.3.4':
-    resolution: {integrity: sha512-gut44wYSwXNvVpeb8e67TkV8nHhLG/T/+ZkeD3ovI4nrTwBonhJgx5Id2vKTkwDqQzftDNSc96GZwzzdtLqajA==}
+  '@hozon/adapter@0.3.7':
+    resolution: {integrity: sha512-IDYyvc8BsjBoX/QobtJjjnDOzVBckNV7HiZFq8KtLCcFhJ0VMPp+0D73f6zqiMiX96DxevJi9sE2ziHPRS4eJw==}
     engines: {node: '>=24'}
 
   '@hozon/db@0.5.8':
     resolution: {integrity: sha512-/OdxEVBfyHQtvmXwx/yxzUUqZ/E7JxEP8KRswPfGFYN6P11vtlDn2t+a7qJap6vQ2Lbch6GOSj2JJKvsGR7PNQ==}
     engines: {node: '>=24'}
 
-  '@hozon/node-sqlite@0.3.3':
-    resolution: {integrity: sha512-5YE5Bj7jz6nksetO6hOe6YhyO5RRNnP/SWTjwq3PP21u9PJON+K1A8gr/H4KHGJJkF1UKw/Mx8YSKTdkJ6lgRQ==}
+  '@hozon/node-sqlite@0.3.4':
+    resolution: {integrity: sha512-S4V1mnKLhkuEp0DagmE+2lO6K7vm3cg2nUBWQPG7ZoMESFFAglmM7H6kked1zdsZ72pRxEslE+ZtukGYndWa0Q==}
     engines: {node: '>=24'}
 
   '@hozon/store-log@0.4.2':
@@ -770,8 +770,8 @@ packages:
     resolution: {integrity: sha512-NxAc6gIGoFGjrUyN8gcTs5/wOb4xFecEECs3TA5tCzlF2RA8kyV9aA3+Sa/O0ZjF14Gas7l3dLJrRn3tGbqT8Q==}
     hasBin: true
 
-  '@kokuin/capability@0.9.4':
-    resolution: {integrity: sha512-MgSInN57M8ZGFxcobCGJhXZAQwi1YjfZAga+wmGOKgs6YeLff2nWh59s2XYM/fLxob+a5VvzrPUTG7t8/khhTg==}
+  '@kokuin/capability@0.9.5':
+    resolution: {integrity: sha512-Uc85HvZ6gxekU85Gz/O6ibSFSdkvQ4YMrbNRis+uvipi9JULrlr+lklxj18CFZIki63a1VNMKqyuB7Fd5PueEA==}
 
   '@kokuin/crypto@0.9.5':
     resolution: {integrity: sha512-2uupFsWRd32NG+c4f3Ym6njsaUQhwBeLOBD/2CC2S4giyjJ/R8FcdOtsmWKF48kn4ok+YAgR5I1ueqzIomFxIA==}
@@ -779,8 +779,8 @@ packages:
   '@kokuin/otel@0.9.0':
     resolution: {integrity: sha512-AF6dQ4jIoTh67P6sZoNZd91YCmNp5IKVIcHkuU9Q+5ugYQxitPU1NyGAQvGYfn/WQuLRKeIDrkGi3M0LywMOKg==}
 
-  '@kokuin/token@0.9.5':
-    resolution: {integrity: sha512-ho6itErWSlWNJCgczqtBLt0axobPiqOBGPaynlpnGwqDHDOn00XFbVie0rrD+BUmhiOqewvVTN2qFpd4vuTKow==}
+  '@kokuin/token@0.9.6':
+    resolution: {integrity: sha512-ee9ZlgsIQMaVeAoQZqYsTFyAmk36WTzqokpkeAORG4ctIkOZD/h4HoC0BpS3DSdvn7gXT2o5rVfNWo2zV/0VQQ==}
 
   '@logtape/file@2.4.3':
     resolution: {integrity: sha512-5dpTWyE/dHtaUsAfmXw9a4Xf7MNoFsMnRhN4qW6Js8L6JQk0Eotpr9WnrUtDoKafoeIh5/m/Vsa5OBDUginnHw==}
@@ -905,10 +905,6 @@ packages:
 
   '@noble/curves@2.5.0':
     resolution: {integrity: sha512-5PmvPl+TYtKIANX9oGbLxmwjRI2LDwO4jtu5KdHZxm+jVKpRcs8BGlBj3kZjIPkYnVMyEzEzdSXHtsuhcMuidQ==}
-    engines: {node: '>= 20.19.0'}
-
-  '@noble/curves@2.5.1':
-    resolution: {integrity: sha512-1FShlPp+nntgIrpGmAShGLiF/hOJGFV7oP99Wckc1VQEXnt9NURZQqXwdAe9f/1lC3tbYs30ca3tiGI/Kg0wdQ==}
     engines: {node: '>= 20.19.0'}
 
   '@noble/curves@2.5.2':
@@ -1206,17 +1202,11 @@ packages:
   '@sozai/codec@0.5.1':
     resolution: {integrity: sha512-ebC50jlgGAH22Gs8zMALqB/kIVWKEZ68Y4huHqNmakDGuyWrP6MwPdBUzU4FxQNjfwezdABqAEFGVGiItZVnxw==}
 
-  '@sozai/error@0.1.0':
-    resolution: {integrity: sha512-lrluG6NB/fYNZUEO3CclG0m5BbZQdh3LSL9SqHkkklxZJgt5QTxcs67h5nKuRFCSper4Fg4i5fRA2kWDMiWAUA==}
-
   '@sozai/error@0.1.1':
     resolution: {integrity: sha512-5O4YhBpfBwNoDFE16fXn3Dp56rF/HDCOY3KIsO9vF4S+7khtG+5rhlDuYtnBm5FmVj94JR8WPAu9Eqqik7bbDA==}
 
-  '@sozai/event@0.1.7':
-    resolution: {integrity: sha512-M48i1dfPOJEB140U4F9krSUzjzOzYwgyCbBXED0umGDt7Q1f4hjYi4dneGcGmmE/8soxMTUfN+ApN2wxR6TDIQ==}
-
-  '@sozai/execution@0.2.3':
-    resolution: {integrity: sha512-sknU9ABs/gIklF7mmDBzS47n89qaviKMGxnfZPMN/lZqgcF0wJgBJUcW4RKS5KzcCeBL7f88yIia08ZxkeRoqA==}
+  '@sozai/event@0.1.8':
+    resolution: {integrity: sha512-Z6HCngDkNVaIkyPkqbVWid4xfcgtxrNTUVfYcWLcfSAEB7tYvNMSbinfR12mHh116RbXvo9Af0J46BjdW0kesg==}
 
   '@sozai/json@0.4.2':
     resolution: {integrity: sha512-V8xPn6KyIXeeSlA8dtOiZwtTT8Nz0DacaasSNuU7Yg1QkVbNbpudbfhycXBRCcSEOysWDs9tdI7hljSUZbpPFA==}
@@ -1232,20 +1222,20 @@ packages:
   '@sozai/otel@0.4.0':
     resolution: {integrity: sha512-IJJQDJO6QwlvkfOJa5f0OGde68qMzZg9RpxzV71NSh6CTa3qqH05NlSg4nHcDbDBNFbrJti4k+BwIKrOcOUQIw==}
 
-  '@sozai/result@0.2.2':
-    resolution: {integrity: sha512-lz6gZMWmKekgFqWQGFw4T901ufJAjbySoOvZ57UJeAb0drm+jUJlaVNqs1Fn5Yeeylkxym2nNcwS3CDHOTObPA==}
-
   '@sozai/result@0.3.0':
     resolution: {integrity: sha512-tMExtyIoPzA2RjY9Ye4XB00mIXl5SxcPw9c8grK4x2Q6ZVWWT+n2gHrRHzNVJ3ffQ2BJTM131sQ1ESSi3i6JtA==}
 
-  '@sozai/runtime@0.1.1':
-    resolution: {integrity: sha512-620f3tYGfSzVXdm+TBb4R+AoMdbj6lpvqYZGeIsU4N2HmUD+I9segc0w0ZURS1gZy1mt+dz+x1fPM7kc0cIeVw==}
+  '@sozai/runtime@0.1.3':
+    resolution: {integrity: sha512-sjFxJqVRWfOUaBXAbzgtKUlcgasLDK4ZAsGNdZ50evmqqmrrGdDemwRpiLAC2W0DeAikWdpR/W0oKVPi5TIUxw==}
+
+  '@sozai/scheduler@0.1.1':
+    resolution: {integrity: sha512-c6a6rQOcebOuYsTqEkqBpidF3L54jyXCQajoDOpF+9/UBG0ErWe5PUN5Q2H5rYf5sonQOSVyvRiJGPp2edoM8g==}
 
   '@sozai/schema@0.1.11':
     resolution: {integrity: sha512-G4sOTNWfUoefzx368FWg6q7+kwgCNnoW/0JmqkdOXJy4LVE/XVBmYq9OZ4RgiT22hc7TGBr6P3OAEcHdiPAd3Q==}
 
-  '@sozai/stream@0.2.2':
-    resolution: {integrity: sha512-Xd8HzwVZm7Uej4WCehqkKdNCSyBAAYyf3NNoaVclVzunFO8Phdjwv1fFA21LVxVTmTjWu4/56vAFBw69IRRulg==}
+  '@sozai/stream@0.2.3':
+    resolution: {integrity: sha512-VOVeHQEy1/LCC+PesUDWqbdAjAOhrTdvymCnt1Jg4Pk1m2aquv5uj87wp/0sPXBnFIKfjeRdvQcVJ/kTWfWgvA==}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -2754,34 +2744,35 @@ snapshots:
 
   '@borewit/text-codec@0.2.3': {}
 
-  '@enkaku/client@0.24.0(@logtape/logtape@2.4.3)':
+  '@enkaku/client@0.24.2(@logtape/logtape@2.4.3)':
     dependencies:
       '@enkaku/otel': 0.23.3(@logtape/logtape@2.4.3)
-      '@enkaku/protocol': 0.24.0(@logtape/logtape@2.4.3)
+      '@enkaku/protocol': 0.24.2(@logtape/logtape@2.4.3)
       '@kokuin/crypto': 0.9.5
-      '@kokuin/token': 0.9.5(@logtape/logtape@2.4.3)
-      '@sozai/async': 0.4.7
+      '@kokuin/token': 0.9.6(@logtape/logtape@2.4.3)
+      '@sozai/async': 0.4.9
       '@sozai/codec': 0.5.1
-      '@sozai/error': 0.1.0
-      '@sozai/event': 0.1.7(@logtape/logtape@2.4.3)
-      '@sozai/execution': 0.2.3
+      '@sozai/error': 0.1.1
+      '@sozai/event': 0.1.8(@logtape/logtape@2.4.3)
+      '@sozai/json': 0.4.2
       '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
       '@sozai/otel': 0.4.0(@logtape/logtape@2.4.3)
-      '@sozai/runtime': 0.1.1
-      '@sozai/stream': 0.2.2
+      '@sozai/runtime': 0.1.3(@logtape/logtape@2.4.3)
+      '@sozai/schema': 0.1.11
+      '@sozai/stream': 0.2.3
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@enkaku/http-serve@0.24.0(@logtape/logtape@2.4.3)':
+  '@enkaku/http-serve@0.24.1(@logtape/logtape@2.4.3)':
     dependencies:
       '@enkaku/otel': 0.23.3(@logtape/logtape@2.4.3)
-      '@enkaku/protocol': 0.24.0(@logtape/logtape@2.4.3)
-      '@enkaku/transport': 0.24.0(@logtape/logtape@2.4.3)
-      '@kokuin/token': 0.9.5(@logtape/logtape@2.4.3)
-      '@sozai/async': 0.4.7
+      '@enkaku/protocol': 0.24.2(@logtape/logtape@2.4.3)
+      '@enkaku/transport': 0.24.1(@logtape/logtape@2.4.3)
+      '@kokuin/token': 0.9.6(@logtape/logtape@2.4.3)
+      '@sozai/async': 0.4.9
       '@sozai/otel': 0.4.0(@logtape/logtape@2.4.3)
-      '@sozai/runtime': 0.1.1
-      '@sozai/stream': 0.2.2
+      '@sozai/runtime': 0.1.3(@logtape/logtape@2.4.3)
+      '@sozai/stream': 0.2.3
     transitivePeerDependencies:
       - '@logtape/logtape'
 
@@ -2792,48 +2783,49 @@ snapshots:
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@enkaku/protocol@0.24.0(@logtape/logtape@2.4.3)':
+  '@enkaku/protocol@0.24.2(@logtape/logtape@2.4.3)':
     dependencies:
-      '@enkaku/transport': 0.24.0(@logtape/logtape@2.4.3)
-      '@kokuin/token': 0.9.5(@logtape/logtape@2.4.3)
-      '@sozai/error': 0.1.0
+      '@enkaku/transport': 0.24.1(@logtape/logtape@2.4.3)
+      '@kokuin/token': 0.9.6(@logtape/logtape@2.4.3)
+      '@sozai/error': 0.1.1
       '@sozai/schema': 0.1.11
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@enkaku/server@0.24.0(@logtape/logtape@2.4.3)':
+  '@enkaku/server@0.24.2(@logtape/logtape@2.4.3)':
     dependencies:
       '@enkaku/otel': 0.23.3(@logtape/logtape@2.4.3)
-      '@enkaku/protocol': 0.24.0(@logtape/logtape@2.4.3)
-      '@kokuin/capability': 0.9.4(@logtape/logtape@2.4.3)
+      '@enkaku/protocol': 0.24.2(@logtape/logtape@2.4.3)
+      '@kokuin/capability': 0.9.5(@logtape/logtape@2.4.3)
       '@kokuin/crypto': 0.9.5
-      '@kokuin/token': 0.9.5(@logtape/logtape@2.4.3)
-      '@sozai/async': 0.4.7
-      '@sozai/error': 0.1.0
-      '@sozai/event': 0.1.7(@logtape/logtape@2.4.3)
+      '@kokuin/token': 0.9.6(@logtape/logtape@2.4.3)
+      '@sozai/async': 0.4.9
+      '@sozai/error': 0.1.1
+      '@sozai/event': 0.1.8(@logtape/logtape@2.4.3)
       '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
       '@sozai/otel': 0.4.0(@logtape/logtape@2.4.3)
-      '@sozai/runtime': 0.1.1
+      '@sozai/runtime': 0.1.3(@logtape/logtape@2.4.3)
       '@sozai/schema': 0.1.11
-      '@sozai/stream': 0.2.2
+      '@sozai/stream': 0.2.3
     transitivePeerDependencies:
       - '@logtape/logtape'
 
   '@enkaku/socket@0.24.0(@logtape/logtape@2.4.3)':
     dependencies:
       '@enkaku/otel': 0.23.3(@logtape/logtape@2.4.3)
-      '@enkaku/transport': 0.24.0(@logtape/logtape@2.4.3)
+      '@enkaku/transport': 0.24.1(@logtape/logtape@2.4.3)
       '@sozai/otel': 0.4.0(@logtape/logtape@2.4.3)
-      '@sozai/stream': 0.2.2
+      '@sozai/stream': 0.2.3
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@enkaku/transport@0.24.0(@logtape/logtape@2.4.3)':
+  '@enkaku/transport@0.24.1(@logtape/logtape@2.4.3)':
     dependencies:
-      '@kokuin/token': 0.9.5(@logtape/logtape@2.4.3)
-      '@sozai/async': 0.4.7
-      '@sozai/event': 0.1.7(@logtape/logtape@2.4.3)
-      '@sozai/stream': 0.2.2
+      '@kokuin/token': 0.9.6(@logtape/logtape@2.4.3)
+      '@sozai/async': 0.4.9
+      '@sozai/event': 0.1.8(@logtape/logtape@2.4.3)
+      '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
+      '@sozai/stream': 0.2.3
     transitivePeerDependencies:
       - '@logtape/logtape'
 
@@ -2915,32 +2907,33 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@hono/node-server@2.1.13(hono@5.0.5)':
+  '@hono/node-server@2.2.0(hono@5.0.5)':
     dependencies:
       hono: 5.0.5
 
-  '@hozon/adapter@0.3.4':
+  '@hozon/adapter@0.3.7':
     dependencies:
+      '@sozai/error': 0.1.1
       kysely: 0.29.10
 
   '@hozon/db@0.5.8(@logtape/logtape@2.4.3)':
     dependencies:
-      '@hozon/adapter': 0.3.4
+      '@hozon/adapter': 0.3.7
       '@sozai/async': 0.4.7
       '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
       kysely: 0.29.10
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@hozon/node-sqlite@0.3.3':
+  '@hozon/node-sqlite@0.3.4':
     dependencies:
-      '@hozon/adapter': 0.3.4
+      '@hozon/adapter': 0.3.7
       '@sozai/cache': 0.1.0
       kysely: 0.29.10
 
   '@hozon/store-log@0.4.2(@logtape/logtape@2.4.3)':
     dependencies:
-      '@hozon/adapter': 0.3.4
+      '@hozon/adapter': 0.3.7
       '@hozon/db': 0.5.8(@logtape/logtape@2.4.3)
       '@sozai/codec': 0.5.0
       '@sozai/json': 0.4.2
@@ -2949,7 +2942,7 @@ snapshots:
 
   '@hozon/store-telemetry@0.4.2(@logtape/logtape@2.4.3)':
     dependencies:
-      '@hozon/adapter': 0.3.4
+      '@hozon/adapter': 0.3.7
       '@hozon/db': 0.5.8(@logtape/logtape@2.4.3)
       '@sozai/json': 0.4.2
     transitivePeerDependencies:
@@ -3008,19 +3001,19 @@ snapshots:
       - vite
       - vite-plus
 
-  '@kokuin/capability@0.9.4(@logtape/logtape@2.4.3)':
+  '@kokuin/capability@0.9.5(@logtape/logtape@2.4.3)':
     dependencies:
       '@kokuin/crypto': 0.9.5
-      '@kokuin/token': 0.9.5(@logtape/logtape@2.4.3)
+      '@kokuin/token': 0.9.6(@logtape/logtape@2.4.3)
       '@noble/hashes': 2.5.1
       '@sozai/bytes': 0.1.0
-      '@sozai/error': 0.1.0
+      '@sozai/error': 0.1.1
     transitivePeerDependencies:
       - '@logtape/logtape'
 
   '@kokuin/crypto@0.9.5':
     dependencies:
-      '@noble/curves': 2.5.1
+      '@noble/curves': 2.5.2
       '@noble/hashes': 2.5.1
       '@noble/post-quantum': 0.8.0
       '@sozai/cache': 0.1.0
@@ -3033,18 +3026,18 @@ snapshots:
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@kokuin/token@0.9.5(@logtape/logtape@2.4.3)':
+  '@kokuin/token@0.9.6(@logtape/logtape@2.4.3)':
     dependencies:
       '@kokuin/crypto': 0.9.5
       '@kokuin/otel': 0.9.0(@logtape/logtape@2.4.3)
       '@noble/curves': 2.5.2
       '@noble/hashes': 2.5.1
       '@scure/base': 2.5.1
-      '@sozai/async': 0.4.7
+      '@sozai/async': 0.4.9
       '@sozai/bytes': 0.1.0
       '@sozai/cache': 0.1.0
       '@sozai/codec': 0.5.1
-      '@sozai/error': 0.1.0
+      '@sozai/error': 0.1.1
       '@sozai/json': 0.4.2
       '@sozai/otel': 0.4.0(@logtape/logtape@2.4.3)
       '@sozai/schema': 0.1.11
@@ -3132,10 +3125,6 @@ snapshots:
   '@noble/curves@2.5.0':
     dependencies:
       '@noble/hashes': 2.5.0
-
-  '@noble/curves@2.5.1':
-    dependencies:
-      '@noble/hashes': 2.5.1
 
   '@noble/curves@2.5.2':
     dependencies:
@@ -3296,21 +3285,14 @@ snapshots:
 
   '@sozai/codec@0.5.1': {}
 
-  '@sozai/error@0.1.0': {}
-
   '@sozai/error@0.1.1': {}
 
-  '@sozai/event@0.1.7(@logtape/logtape@2.4.3)':
+  '@sozai/event@0.1.8(@logtape/logtape@2.4.3)':
     dependencies:
-      '@sozai/async': 0.4.7
+      '@sozai/async': 0.4.9
       '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
     transitivePeerDependencies:
       - '@logtape/logtape'
-
-  '@sozai/execution@0.2.3':
-    dependencies:
-      '@sozai/async': 0.4.7
-      '@sozai/result': 0.2.2
 
   '@sozai/json@0.4.2':
     dependencies:
@@ -3320,7 +3302,7 @@ snapshots:
 
   '@sozai/lock@0.1.2':
     dependencies:
-      '@sozai/async': 0.4.7
+      '@sozai/async': 0.4.9
 
   '@sozai/log@0.4.0(@logtape/logtape@2.4.3)':
     dependencies:
@@ -3334,15 +3316,23 @@ snapshots:
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@sozai/result@0.2.2':
-    dependencies:
-      '@sozai/async': 0.4.7
-
   '@sozai/result@0.3.0':
     dependencies:
       '@sozai/async': 0.4.9
 
-  '@sozai/runtime@0.1.1': {}
+  '@sozai/runtime@0.1.3(@logtape/logtape@2.4.3)':
+    dependencies:
+      '@sozai/scheduler': 0.1.1(@logtape/logtape@2.4.3)
+    transitivePeerDependencies:
+      - '@logtape/logtape'
+
+  '@sozai/scheduler@0.1.1(@logtape/logtape@2.4.3)':
+    dependencies:
+      '@sozai/async': 0.4.9
+      '@sozai/event': 0.1.8(@logtape/logtape@2.4.3)
+      '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
+    transitivePeerDependencies:
+      - '@logtape/logtape'
 
   '@sozai/schema@0.1.11':
     dependencies:
@@ -3353,9 +3343,9 @@ snapshots:
       ajv-formats: 3.0.1
       json-schema-to-ts: 3.1.1
 
-  '@sozai/stream@0.2.2':
+  '@sozai/stream@0.2.3':
     dependencies:
-      '@sozai/async': 0.4.7
+      '@sozai/async': 0.4.9
 
   '@standard-schema/spec@1.1.0': {}
 

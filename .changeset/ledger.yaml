@@ -46,6 +46,10 @@
   dir: packages/env
   intents:
     - env-database-path
+"@tejika/env@0.5.4":
+  dir: packages/env
+  intents:
+    - checked-config-files
 "@tejika/log@0.4.1":
   dir: packages/log
   intents:

@@ -41,10 +41,12 @@
     "test:unit": "vitest run"
   },
   "dependencies": {
+    "@sozai/json": "catalog:",
     "env-paths": "catalog:",
     "get-port": "catalog:"
   },
   "devDependencies": {
+    "@sozai/schema": "catalog:",
     "@types/node": "catalog:"
   },
   "engines": {

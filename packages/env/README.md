@@ -22,7 +22,8 @@ pnpm add @tejika/env
   throws an error naming the path on any other read or parse failure. Pass a `check`
   (a type guard, or a validator from `@sozai/schema`) to refuse a file with another
   content: the error names the path and, for a validator, the schema path of the first
-  broken rule. No error holds text of the file. The default is not checked.
+  broken rule. A missing field is reported at the object that requires it, for example
+  `#/required`. No error holds text of the file. The default is not checked.
 
 ```ts
 import { getSocketPath, getPort } from '@tejika/env'

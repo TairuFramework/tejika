@@ -1,5 +1,11 @@
 # @tejika/process
 
+## 0.8.1
+
+### Patch Changes
+
+- Move to the current Enkaku and Hozon releases, so that an installation has only one copy of each.
+
 ## 0.8.0
 
 ### Minor Changes

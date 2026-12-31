@@ -1,5 +1,11 @@
 # @tejika/db
 
+## 0.5.2
+
+### Patch Changes
+
+- Move to the current Enkaku and Hozon releases, so that an installation has only one copy of each.
+
 ## 0.5.1
 
 ### Patch Changes

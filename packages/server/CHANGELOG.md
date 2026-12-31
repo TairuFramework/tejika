@@ -1,5 +1,11 @@
 # @tejika/server
 
+## 0.7.1
+
+### Patch Changes
+
+- Move to the current Enkaku and Hozon releases, so that an installation has only one copy of each.
+
 ## 0.7.0
 
 ### Minor Changes

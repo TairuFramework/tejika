@@ -34,6 +34,10 @@
   dir: packages/db
   intents:
     - any-store-definition
+"@tejika/db@0.5.2":
+  dir: packages/db
+  intents:
+    - updated-enkaku-and-hozon
 "@tejika/env@0.5.0":
   dir: packages/env
   intents:
@@ -86,6 +90,10 @@
   dir: packages/process
   intents:
     - coded-errors
+"@tejika/process@0.8.1":
+  dir: packages/process
+  intents:
+    - updated-enkaku-and-hozon
 "@tejika/server@0.4.1":
   dir: packages/server
   intents:
@@ -114,6 +122,10 @@
   dir: packages/server
   intents:
     - coded-errors
+"@tejika/server@0.7.1":
+  dir: packages/server
+  intents:
+    - updated-enkaku-and-hozon
 "@tejika/test@0.4.1":
   dir: packages/test
   intents:

@@ -75,13 +75,21 @@ async function closeServer(server: NetServer, connections: Set<Socket>): Promise
 
 const stateOwners = new Map<string, symbol>()
 
-async function cleanUp(
-  lockPath: string,
-  pidPath: string,
-  ownerKey: string,
-  socketPath: string,
-  owner: symbol,
-): Promise<void> {
+type CleanUpParams = {
+  lockPath: string
+  pidPath: string
+  ownerKey: string
+  socketPath: string
+  owner: symbol
+}
+
+async function cleanUp({
+  lockPath,
+  pidPath,
+  ownerKey,
+  socketPath,
+  owner,
+}: CleanUpParams): Promise<void> {
   let lock: FileLock | null = null
   try {
     lock = await acquireFileLock(lockPath, { timeout: 0 })
@@ -213,7 +221,7 @@ export async function runDaemon<Protocol extends ProtocolDefinition>(
         await closeServer(server, connections)
         if (opts.onShutdown != null) await withTimeout(opts.onShutdown(), shutdownTimeoutMs)
       } finally {
-        await cleanUp(lockPath, pidPath, ownerKey, socketPath, owner)
+        await cleanUp({ lockPath, pidPath, ownerKey, socketPath, owner })
       }
     })()
     return await closing

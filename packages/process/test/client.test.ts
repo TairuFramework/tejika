@@ -84,7 +84,9 @@ describe('connectWithTimeout', () => {
     })
 
   test('a timed-out connect rejects with a daemon connect timeout', async () => {
-    await expect(connectWithTimeout('/nope.sock', 20, stalledConnect)).rejects.toMatchObject({
+    await expect(
+      connectWithTimeout({ socketPath: '/nope.sock', timeoutMs: 20, connect: stalledConnect }),
+    ).rejects.toMatchObject({
       code: 'TJ08',
       reason: 'DAEMON_CONNECT_TIMEOUT',
       message: expect.stringMatching(/^Timed out connecting/),
@@ -94,9 +96,12 @@ describe('connectWithTimeout', () => {
   test("a caller abort abandons the connect and keeps the caller's own reason", async () => {
     const control = new AbortController()
     const reason = new Error('daemon client disposed')
-    const pending = connectWithTimeout('/nope.sock', 60_000, stalledConnect, control.signal).catch(
-      (caught: unknown) => caught,
-    )
+    const pending = connectWithTimeout({
+      socketPath: '/nope.sock',
+      timeoutMs: 60_000,
+      connect: stalledConnect,
+      signal: control.signal,
+    }).catch((caught: unknown) => caught)
     control.abort(reason)
     expect(await pending).toBe(reason)
   })

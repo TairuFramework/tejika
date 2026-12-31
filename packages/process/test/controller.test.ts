@@ -63,14 +63,14 @@ afterEach(async () => {
 
 async function connectTimeout() {
   const result = await settle(
-    connectWithTimeout(
+    connectWithTimeout({
       socketPath,
-      10,
-      (_path, opts) =>
+      timeoutMs: 10,
+      connect: (_path, opts) =>
         new Promise<never>((_resolve, reject) => {
           opts?.signal?.addEventListener('abort', () => reject(opts.signal?.reason), { once: true })
         }),
-    ),
+    }),
   )
   if (result.status === 'fulfilled') throw new Error('Expected a connect timeout')
   return result.reason as Error

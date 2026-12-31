@@ -36,12 +36,19 @@ export function nextBackoff(ceilingMs: number, random: () => number = Math.rando
   return { ceilingMs: next, delayMs: random() * next }
 }
 
-export async function connectWithTimeout(
-  socketPath: string,
-  timeoutMs: number,
-  connect: ConnectSocket = connectSocket,
-  signal?: AbortSignal,
-): Promise<Socket> {
+export type ConnectWithTimeoutParams = {
+  socketPath: string
+  timeoutMs: number
+  connect?: ConnectSocket
+  signal?: AbortSignal
+}
+
+export async function connectWithTimeout({
+  socketPath,
+  timeoutMs,
+  connect = connectSocket,
+  signal,
+}: ConnectWithTimeoutParams): Promise<Socket> {
   const expiry = new AbortController()
   const timer = setTimeout(() => {
     const message = `Timed out connecting to ${socketPath}`
@@ -71,7 +78,11 @@ export async function createDaemonTransport<Protocol extends ProtocolDefinition>
   const socketPath = opts.socketPath ?? getSocketPath(opts.app)
   const connectTimeoutMs = opts.connectTimeoutMs ?? DEFAULT_CONNECT_TIMEOUT_MS
   const initialConnectTimeoutMs = opts.initialConnectTimeoutMs ?? connectTimeoutMs
-  const firstSocket = await connectWithTimeout(socketPath, initialConnectTimeoutMs, connect)
+  const firstSocket = await connectWithTimeout({
+    socketPath,
+    timeoutMs: initialConnectTimeoutMs,
+    connect,
+  })
 
   let ceilingMs = 0
   let delayMs = 0
@@ -87,12 +98,12 @@ export async function createDaemonTransport<Protocol extends ProtocolDefinition>
     let self: SocketTransport<ServerMessage, ClientMessage>
     const source = async (): Promise<Socket> => {
       if (delayMs > 0) await delay(delayMs, undefined, { signal: shutdown.signal })
-      const socket = await connectWithTimeout(
+      const socket = await connectWithTimeout({
         socketPath,
-        connectTimeoutMs,
+        timeoutMs: connectTimeoutMs,
         connect,
-        shutdown.signal,
-      )
+        signal: shutdown.signal,
+      })
       if (shutdown.signal.aborted) {
         socket.destroy()
         throw new Error('daemon client disposed')

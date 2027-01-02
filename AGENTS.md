@@ -15,6 +15,7 @@ packages/
 +-- log/        # Local log files: rotating file sinks and logtape config (createFileSink, ...; host supplies @logtape/logtape)
 +-- db/         # Local hozon databases (openLocalDatabase; Node only)
 +-- process/    # Local daemon spawn / lifecycle / Enkaku client reconnect
++-- worker/     # Short-lived Node processes with time and heap limits
 +-- server/     # Local Hono HTTP server: loopback-private (default) or network mode
 +-- cli/        # commander + Ink plumbing (buildProgram, runInk, option builders)
 +-- ui/         # Generic Ink component kit (StatusLine, ConfirmCard, SelectCard, ...)

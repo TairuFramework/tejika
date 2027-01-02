@@ -32,6 +32,7 @@ apps that compose these packages.
 - **`@tejika/process`** — local daemon lifecycle: detached spawn, foreground
   bootstrap, pidfile/split-brain guard (daemon locking via `@sozai/lock`), and
   Enkaku client management with reconnect backoff.
+- **`@tejika/worker`** — one child process per run for synchronous work with time and heap limits. The `/child` entry serves requests without loading the parent process code.
 - **`@tejika/server`** — local Hono HTTP server, loopback-private by default
   (host/origin allowlists, bearer token) or opt-in `network` mode.
 - **`@tejika/cli`** — commander + Ink plumbing (`buildProgram`, `runInk`,
@@ -50,6 +51,7 @@ apps that compose these packages.
 @tejika/log       env + @logtape/file (@logtape/logtape peer, no @sozai/log)
 @tejika/db        env + @hozon/db + @hozon/node-sqlite (Node only)
 @tejika/process   env + @enkaku/{socket,client,protocol,server} + @sozai/lock + nano-spawn
+@tejika/worker    @sozai/{async,error} + Node child_process and vm
 @tejika/server    env + @enkaku/{http-serve,protocol} + hono + @hono/node-server
 @tejika/cli       commander, ink, react; env (default option values)
 @tejika/ui        ink, @inkjs/ui, react

@@ -1,0 +1,60 @@
+{
+  "name": "@tejika/worker",
+  "version": "0.1.0",
+  "description": "One-shot child processes with time and memory limits for synchronous work",
+  "keywords": [
+    "worker",
+    "process",
+    "fork",
+    "timeout",
+    "local"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TairuFramework/tejika.git",
+    "directory": "packages/worker"
+  },
+  "license": "MIT",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./child": {
+      "types": "./lib/child.d.ts",
+      "default": "./lib/child.js"
+    }
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib/*",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run build:clean && pnpm run build:js && pnpm run build:types",
+    "build:clean": "del-cli lib",
+    "build:js": "del-cli \"lib/**/*.js\" && swc src -d ./lib --config-file ../../node_modules/@kigu/dev/swc.json --strip-leading-paths",
+    "build:types": "del-cli \"lib/**/*.d.ts\" \"lib/**/*.d.ts.map\" && tsc --emitDeclarationOnly --skipLibCheck",
+    "build:types:ci": "tsc --emitDeclarationOnly --skipLibCheck --declarationMap false",
+    "prepack": "pnpm run build:clean && pnpm run build:js && pnpm run build:types:ci",
+    "test": "pnpm run test:types && pnpm run test:unit",
+    "test:types": "kigu-types --noEmit --skipLibCheck -p tsconfig.test.json",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@sozai/async": "catalog:",
+    "@sozai/error": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -11,6 +11,7 @@ enkaku (遠隔, remote); it consumes enkaku's RPC client/server and transports.
 | [`@tejika/env`](./packages/env) | Local paths, ports and env-var overrides (`getSocketPath`, `getPort`, …) |
 | [`@tejika/log`](./packages/log) | Local log files: rotating file sinks and logtape config (host supplies `@logtape/logtape`) |
 | [`@tejika/process`](./packages/process) | Local daemon spawn / lifecycle / Enkaku client reconnect |
+| [`@tejika/worker`](./packages/worker) | Short-lived Node processes with time and heap limits |
 | [`@tejika/server`](./packages/server) | Local Hono HTTP server: loopback-private (default) or network mode |
 | [`@tejika/cli`](./packages/cli) | commander + Ink plumbing (`buildProgram`, `runInk`, option builders) |
 | [`@tejika/ui`](./packages/ui) | Generic Ink component kit (`StatusLine`, `ConfirmCard`, `SelectCard`, …) |

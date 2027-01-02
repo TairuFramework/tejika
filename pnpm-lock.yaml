@@ -235,8 +235,8 @@ catalogs:
       specifier: ^0.1.2
       version: 0.1.2
     '@sozai/schema':
-      specifier: ^0.1.11
-      version: 0.1.11
+      specifier: ^0.1.12
+      version: 0.1.12
     '@types/node':
       specifier: ^26.6.12
       version: 26.6.12
@@ -352,7 +352,7 @@ importers:
     devDependencies:
       '@sozai/schema':
         specifier: 'catalog:'
-        version: 0.1.11
+        version: 0.1.12
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -1233,8 +1233,8 @@ packages:
   '@sozai/scheduler@0.1.1':
     resolution: {integrity: sha512-c6a6rQOcebOuYsTqEkqBpidF3L54jyXCQajoDOpF+9/UBG0ErWe5PUN5Q2H5rYf5sonQOSVyvRiJGPp2edoM8g==}
 
-  '@sozai/schema@0.1.11':
-    resolution: {integrity: sha512-G4sOTNWfUoefzx368FWg6q7+kwgCNnoW/0JmqkdOXJy4LVE/XVBmYq9OZ4RgiT22hc7TGBr6P3OAEcHdiPAd3Q==}
+  '@sozai/schema@0.1.12':
+    resolution: {integrity: sha512-irbWMLbhMQkjzABm2mB3TplvhlvOIMn9dyfKlP8wxSzCjcFaeJ/oj8xQzniSNIbBgRweF6chGJgQEGk/W6WD/Q==}
 
   '@sozai/stream@0.2.3':
     resolution: {integrity: sha512-VOVeHQEy1/LCC+PesUDWqbdAjAOhrTdvymCnt1Jg4Pk1m2aquv5uj87wp/0sPXBnFIKfjeRdvQcVJ/kTWfWgvA==}
@@ -1652,8 +1652,8 @@ packages:
       ajv:
         optional: true
 
-  ajv@8.20.0:
-    resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
+  ajv@8.21.0:
+    resolution: {integrity: sha512-Eyl0v5TPG03C86vR1zCZ0FWzVkgnLBKhjRcw9UgatB4nKgQtjdyJkfz2ZZtELcr8Mi/8hYgaHs8dDN5vRkwgTA==}
 
   ansi-escapes@7.3.0:
     resolution: {integrity: sha512-BvU8nYgGQBxcmMuEeUEmNTvrMVjJNSH7RgW24vXexN4Ven6qCvy4TntnvlnwnMLTVlcRQQdbRY8NKnaIoeWDNg==}
@@ -1872,8 +1872,8 @@ packages:
     resolution: {integrity: sha512-yblEwXAbGv1VQDmow7s38W77hzAgJAO50ztBLMcUyUBfxv1HC+LGwtiEN+Co6LtlqT/5uwVOxsD4TNIilWhwdQ==}
     engines: {node: '>=4'}
 
-  fast-deep-equal@3.1.3:
-    resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
+  fast-deep-equal@3.1.5:
+    resolution: {integrity: sha512-FtbypQDYF6ec2oKHa0VSv9i/6OLyorn5YhL0q72e4VVu8Inec6UaCbRBhvEVluXXr6JO3Y/612ajh9VnS1N2wQ==}
 
   fast-fifo@1.3.2:
     resolution: {integrity: sha512-/d9sfos4yxzpwkDkuN7k2SqFKtYNmCTzgfEpz82x34IM9/zc8KGxQoXg1liNC/izpRM/MBdt44Nmx41ZWqk+FQ==}
@@ -2082,8 +2082,8 @@ packages:
     resolution: {integrity: sha512-+DWg8jCJG2TEnpy7kOm/7/AxaYoaRbjVB4LFZLySZlWn8exGs3A4OLJR966cVvU26N7X9TWxl+Jsw7dzAqKT6g==}
     engines: {node: '>=16'}
 
-  json-schema-traverse@1.0.0:
-    resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
+  json-schema-traverse@1.1.0:
+    resolution: {integrity: sha512-//F+WGC8uFp9ueYWUKQhHohF6O7Gud7No1BI/o8OsZ/i/m3AshiQbfgyz3tsTrdpATdM9o8/ngzoK2OmGRGeWw==}
 
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
@@ -2760,7 +2760,7 @@ snapshots:
       '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
       '@sozai/otel': 0.5.0(@logtape/logtape@2.4.3)
       '@sozai/runtime': 0.1.3(@logtape/logtape@2.4.3)
-      '@sozai/schema': 0.1.11
+      '@sozai/schema': 0.1.12
       '@sozai/stream': 0.2.3
     transitivePeerDependencies:
       - '@logtape/logtape'
@@ -2790,7 +2790,7 @@ snapshots:
       '@enkaku/transport': 0.24.3(@logtape/logtape@2.4.3)
       '@kokuin/token': 0.9.7(@logtape/logtape@2.4.3)
       '@sozai/error': 0.1.1
-      '@sozai/schema': 0.1.11
+      '@sozai/schema': 0.1.12
     transitivePeerDependencies:
       - '@logtape/logtape'
 
@@ -2807,7 +2807,7 @@ snapshots:
       '@sozai/log': 0.4.0(@logtape/logtape@2.4.3)
       '@sozai/otel': 0.5.0(@logtape/logtape@2.4.3)
       '@sozai/runtime': 0.1.3(@logtape/logtape@2.4.3)
-      '@sozai/schema': 0.1.11
+      '@sozai/schema': 0.1.12
       '@sozai/stream': 0.2.3
     transitivePeerDependencies:
       - '@logtape/logtape'
@@ -3044,7 +3044,7 @@ snapshots:
       '@sozai/error': 0.1.1
       '@sozai/json': 0.4.2
       '@sozai/otel': 0.5.0(@logtape/logtape@2.4.3)
-      '@sozai/schema': 0.1.11
+      '@sozai/schema': 0.1.12
     transitivePeerDependencies:
       - '@logtape/logtape'
 
@@ -3328,12 +3328,12 @@ snapshots:
     transitivePeerDependencies:
       - '@logtape/logtape'
 
-  '@sozai/schema@0.1.11':
+  '@sozai/schema@0.1.12':
     dependencies:
       '@sozai/cache': 0.1.0
       '@sozai/json': 0.4.2
       '@standard-schema/spec': 1.1.0
-      ajv: 8.20.0
+      ajv: 8.21.0
       ajv-formats: 3.0.1
       json-schema-to-ts: 3.1.1
 
@@ -3680,13 +3680,13 @@ snapshots:
 
   ajv-formats@3.0.1:
     dependencies:
-      ajv: 8.20.0
+      ajv: 8.21.0
 
-  ajv@8.20.0:
+  ajv@8.21.0:
     dependencies:
-      fast-deep-equal: 3.1.3
+      fast-deep-equal: 3.1.5
       fast-uri: 3.1.9
-      json-schema-traverse: 1.0.0
+      json-schema-traverse: 1.1.0
       require-from-string: 2.0.2
 
   ansi-escapes@7.3.0:
@@ -3896,7 +3896,7 @@ snapshots:
       ext-list: 2.2.2
       sort-keys-length: 1.0.1
 
-  fast-deep-equal@3.1.3: {}
+  fast-deep-equal@3.1.5: {}
 
   fast-fifo@1.3.2: {}
 
@@ -4090,7 +4090,7 @@ snapshots:
       '@babel/runtime': 7.29.20
       ts-algebra: 2.0.0
 
-  json-schema-traverse@1.0.0: {}
+  json-schema-traverse@1.1.0: {}
 
   keyv@5.6.0:
     dependencies:

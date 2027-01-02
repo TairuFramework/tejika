@@ -150,3 +150,7 @@
   dir: packages/ui
   intents:
     - cli-command-helpers-daemon-command
+"@tejika/worker@0.1.0":
+  dir: packages/worker
+  intents:
+    - worker

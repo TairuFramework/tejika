@@ -22,7 +22,7 @@ catalog:
   '@sozai/error': ^0.1.1
   '@sozai/json': ^0.4.2
   '@sozai/lock': ^0.1.2
-  '@sozai/schema': ^0.1.11
+  '@sozai/schema': ^0.1.12
   '@types/node': ^26.6.12
   commander: ^15.1.0
   env-paths: ^4.0.0

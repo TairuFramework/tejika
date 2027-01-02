@@ -13,6 +13,23 @@ import { createWorkerPool, WorkerErrors, type WorkerRun } from '../src/index.js'
 
 type Request = { action: string; marker?: string; signal?: string; timeoutMS?: number }
 type Run = WorkerRun<Request, string>
+const SYSTEM_VARIABLES: ReadonlySet<string> = new Set(
+  process.platform === 'win32'
+    ? [
+        'HOMEDRIVE',
+        'HOMEPATH',
+        'LOGONSERVER',
+        'PATH',
+        'SYSTEMDRIVE',
+        'SYSTEMROOT',
+        'TEMP',
+        'USERDOMAIN',
+        'USERNAME',
+        'USERPROFILE',
+        'WINDIR',
+      ]
+    : ['__CF_USER_TEXT_ENCODING'],
+)
 const entry = (name: string) => new URL(`./entries/${name}.mjs`, import.meta.url)
 
 function pool(name = 'worker', startTimeoutMS = 3000) {
@@ -255,13 +272,8 @@ test('does not inherit environment variables or Node options', async () => {
     use: (run) => run.call({ request: { action: 'environment' }, timeoutMS: 1000 }),
   })
   const report = JSON.parse(text)
-  const keys = report.env.map((key: string) => key.toUpperCase())
-  for (const name of ['TEJIKA_WORKER_TEST', 'NODE_OPTIONS', 'PATH', 'HOME']) {
-    expect(keys).not.toContain(name)
-  }
-  if (process.platform !== 'win32') {
-    expect(keys.filter((key: string) => key !== '__CF_USER_TEXT_ENCODING')).toEqual([])
-  }
+  const inherited = report.env.filter((key: string) => !SYSTEM_VARIABLES.has(key.toUpperCase()))
+  expect(inherited).toEqual([])
   expect(report.execArgv).toEqual(['--max-old-space-size=64'])
 })
 

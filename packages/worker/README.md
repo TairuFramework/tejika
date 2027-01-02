@@ -40,7 +40,9 @@ with a `RangeError` before starting a child.
 
 `heapMB` sets V8's old-space limit. Total process memory can be higher.
 The child receives no parent environment or Node options, except for
-`ELECTRON_RUN_AS_NODE=1` under Electron. Standard streams are ignored.
+`ELECTRON_RUN_AS_NODE=1` under Electron. On Windows, the system variables that
+every process needs, such as `PATH`, `TEMP` and `USERPROFILE`, are still passed on.
+Standard streams are ignored.
 Requests travel directly over Node IPC with advanced serialization.
 
 ## Child

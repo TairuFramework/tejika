@@ -222,6 +222,9 @@ catalogs:
     '@logtape/logtape':
       specifier: ^2.4.3
       version: 2.4.3
+    '@sozai/async':
+      specifier: ^0.4.9
+      version: 0.4.9
     '@sozai/error':
       specifier: ^0.1.1
       version: 0.1.1
@@ -463,6 +466,19 @@ importers:
       react:
         specifier: 'catalog:'
         version: 19.3.1
+
+  packages/worker:
+    dependencies:
+      '@sozai/async':
+        specifier: 'catalog:'
+        version: 0.4.9
+      '@sozai/error':
+        specifier: 'catalog:'
+        version: 0.1.1
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
 
 packages:
 
